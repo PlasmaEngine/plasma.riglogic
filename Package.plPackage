@@ -1,0 +1,43 @@
+// plasma.riglogic - MetaHuman characters from DNA files, evaluated natively with Epic's OpenRigLogic.
+//
+// The AUTHORED manifest, kept in source next to the plugin. Component hashes and sizes are NOT
+// here: the packaging step computes those and emits them into the published manifest.
+//
+// Field reference and validation rules: Docs/PluginPackageManagerPlan.html §05.
+
+PackageInfo
+{
+	string %Id{"plasma.riglogic"}
+	string %Version{"1.0.0"}
+	string %Publisher{"PlasmaTechnology"}
+	string %License{"MIT"}
+	string %Homepage{"https://plasmagameengine.com"}
+
+	string %MinEngineVersion{"0.11.2"}
+	string %MaxEngineVersion{""}
+	string %AbiTag{"win64-msvc19-0.11.2-abi7-dev"}
+
+	string %DisplayName{"MetaHuman RigLogic"}
+	string %Category{"Rendering"}
+	string %Description{"MetaHuman characters in Plasma from their DNA files: the face and body rigs are evaluated natively with Epic's OpenRigLogic 5.8 (MIT, vendored), so there is no Unreal runtime dependency. Machine-learned behaviour is never loaded.
+
+Imports the meshes, LODs, skeleton, skin weights (all influences), blend shapes and neutral pose straight from a DNA file through the regular Skeleton and Animated Mesh assets. A RigLogic Rig asset holds the rig; the RigLogic component drives the facial joints, blend shapes and wrinkle-map weights from named controls, and follows the body for the joints both rigs share.
+
+Ships skin, eye, eye occlusion, tear line, teeth, mouth and eyelash materials built on the engine's skin and human shading.
+
+MetaHuman characters and textures are not included: they are your own exports under Epic's MetaHuman licence."}
+
+	string %EditorPlugins{"plEditorPluginRigLogic"}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plRigLogicPlugin"}
+	string %PackageDependencies{}
+
+	// ---- assets ---------------------------------------------------------------
+	// Material shaders and templates, mounted as a data directory so Shaders/Materials/MetaHuman/... resolves.
+	Mount { string %Path{"Assets"} string %RootName{"plasma.riglogic"} bool %Writable{false} }
+
+	Component { string %Name{"assets"} string %Platform{"any"} }
+	Component { string %Name{"manifest"} string %Platform{"any"} }
+	Component { string %Name{"runtime-win64"} string %Platform{"win64"} }
+	Component { string %Name{"editor-win64"} string %Platform{"win64"} }
+}

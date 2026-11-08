@@ -1,0 +1,19 @@
+// for a description of the options see:
+// Code/EditorPlugins/Assets/EditorPluginAssets/Assets.plPluginBundle
+
+PluginInfo
+{
+	string %DisplayName{"MetaHuman RigLogic"}
+	string %Category{"Rendering"}
+	string %MinEngineVersion{"0.11.2"}
+	string %MaxEngineVersion{""}
+	string %Description{"MetaHuman characters from DNA files: RigLogic facial and body rig evaluation, DNA import of meshes and skeletons, and skin, eye, teeth and eyelash materials."}
+	string %EditorPlugins{"plEditorPluginRigLogic"}
+	string %EditorEnginePlugins{}
+	string %RuntimePlugins{"plRigLogicPlugin"}
+	string %PackageDependencies{}
+	string %RequiredPlugins{}
+	string %ExclusiveFeatures{}
+	string %EnabledInTemplates{}
+	string %PlasmaBuildTargetName{"RigLogicPlugin"}
+}

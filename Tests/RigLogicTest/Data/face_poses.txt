@@ -1,0 +1,12 @@
+# Reference poses for the MetaHuman face rig: "<name> <raw control>=<value> ...".
+# Evaluated by the pristine upstream evaluator (Tests/ReferenceEvaluator) and by the package; RigLogicTest compares them.
+neutral
+jawOpen CTRL_expressions.jawOpen=1
+blink CTRL_expressions.eyeBlinkL=1 CTRL_expressions.eyeBlinkR=1
+smile CTRL_expressions.mouthCornerPullL=1 CTRL_expressions.mouthCornerPullR=1 CTRL_expressions.eyeCheekRaiseL=0.6 CTRL_expressions.eyeCheekRaiseR=0.6
+browsUp CTRL_expressions.browRaiseInL=1 CTRL_expressions.browRaiseInR=1 CTRL_expressions.browRaiseOuterL=1 CTRL_expressions.browRaiseOuterR=1
+lookLeft CTRL_expressions.eyeLookLeftL=1 CTRL_expressions.eyeLookLeftR=1
+funnel CTRL_expressions.mouthFunnelUL=0.8 CTRL_expressions.mouthFunnelUR=0.8 CTRL_expressions.mouthFunnelDL=0.8 CTRL_expressions.mouthFunnelDR=0.8
+sneer CTRL_expressions.noseWrinkleL=1 CTRL_expressions.noseWrinkleUpperL=0.7 CTRL_expressions.jawOpen=0.3
+mixed CTRL_expressions.jawOpen=0.45 CTRL_expressions.eyeBlinkL=0.3 CTRL_expressions.mouthCornerPullR=0.7 CTRL_expressions.browRaiseOuterL=0.5 CTRL_expressions.tongueOut=0.4
+neckTurn neck_01.qx=0.0 neck_01.qy=0.1305 neck_01.qz=0.0 neck_01.qw=0.9914 head.qx=0.0 head.qy=0.1305 head.qz=0.0 head.qw=0.9914
