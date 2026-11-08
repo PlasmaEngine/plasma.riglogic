@@ -242,8 +242,78 @@ static int Joints(const char* path)
   return 0;
 }
 
+// Texture coordinates of a mesh region, as stored in the DNA: the mean UV of the vertices that are frontmost (largest z)
+// in the upper and lower half of the mesh. For checking the V convention against a texture whose layout is known.
+static int MeshUV(const char* path, std::uint16_t mesh)
+{
+  auto r = Load(path, dna::DataLayer::Geometry);
+  if (mesh >= r->getMeshCount())
+    return 1;
+
+  auto name = r->getMeshName(mesh);
+  const auto xs = r->getVertexPositionXs(mesh);
+  const auto ys = r->getVertexPositionYs(mesh);
+  const auto zs = r->getVertexPositionZs(mesh);
+  const auto us = r->getVertexTextureCoordinateUs(mesh);
+  const auto vs = r->getVertexTextureCoordinateVs(mesh);
+  const auto posIdx = r->getVertexLayoutPositionIndices(mesh);
+  const auto uvIdx = r->getVertexLayoutTextureCoordinateIndices(mesh);
+
+  float yMin = 1e30f, yMax = -1e30f, zMax = -1e30f;
+  for (std::size_t i = 0; i < ys.size(); ++i)
+  {
+    yMin = std::min(yMin, ys[i]);
+    yMax = std::max(yMax, ys[i]);
+    zMax = std::max(zMax, zs[i]);
+  }
+  const float yMid = 0.5f * (yMin + yMax);
+  std::printf("mesh %u %.*s: %zu positions, %zu uvs, %zu layouts, y %.2f..%.2f, z max %.2f\n", mesh, (int)name.size(), name.data(), xs.size(), us.size(), posIdx.size(), yMin, yMax, zMax);
+
+  for (int upper = 1; upper >= 0; --upper)
+  {
+    double su = 0, sv = 0;
+    int n = 0;
+    for (std::size_t l = 0; l < posIdx.size(); ++l)
+    {
+      const std::uint32_t p = posIdx[l];
+      if ((ys[p] > yMid) != (upper == 1) || zs[p] < zMax - 0.4f)
+        continue;
+      su += us[uvIdx[l]];
+      sv += vs[uvIdx[l]];
+      ++n;
+    }
+    if (n > 0)
+      std::printf("  %s front: %d layouts, mean uv (%.3f, %.3f)\n", upper ? "upper" : "lower", n, su / n, sv / n);
+  }
+  return 0;
+}
+
+// Every vertex layout of a mesh as "x y z u v", one per line, for working out how a texture maps onto it.
+static int MeshDump(const char* path, std::uint16_t mesh)
+{
+  auto r = Load(path, dna::DataLayer::Geometry);
+  if (mesh >= r->getMeshCount())
+    return 1;
+
+  const auto xs = r->getVertexPositionXs(mesh);
+  const auto ys = r->getVertexPositionYs(mesh);
+  const auto zs = r->getVertexPositionZs(mesh);
+  const auto us = r->getVertexTextureCoordinateUs(mesh);
+  const auto vs = r->getVertexTextureCoordinateVs(mesh);
+  const auto posIdx = r->getVertexLayoutPositionIndices(mesh);
+  const auto uvIdx = r->getVertexLayoutTextureCoordinateIndices(mesh);
+
+  for (std::size_t l = 0; l < posIdx.size(); ++l)
+    std::printf("%f %f %f %f %f\n", xs[posIdx[l]], ys[posIdx[l]], zs[posIdx[l]], us[uvIdx[l]], vs[uvIdx[l]]);
+  return 0;
+}
+
 int main(int argc, char** argv)
 {
+  if (argc >= 4 && std::strcmp(argv[1], "meshdump") == 0)
+    return MeshDump(argv[2], static_cast<std::uint16_t>(std::atoi(argv[3])));
+  if (argc >= 4 && std::strcmp(argv[1], "meshuv") == 0)
+    return MeshUV(argv[2], static_cast<std::uint16_t>(std::atoi(argv[3])));
   if (argc >= 3 && std::strcmp(argv[1], "joints") == 0)
     return Joints(argv[2]);
   if (argc >= 3 && std::strcmp(argv[1], "weights") == 0)

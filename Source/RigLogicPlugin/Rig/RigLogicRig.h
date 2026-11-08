@@ -109,9 +109,11 @@ public:
 
   plUInt16 GetBlendShapeChannelCount() const { return static_cast<plUInt16>(m_BlendShapeNames.GetCount()); }
   const plHashedString& GetBlendShapeChannelName(plUInt16 uiIndex) const { return m_BlendShapeNames[uiIndex]; }
+  plArrayPtr<const plHashedString> GetBlendShapeChannelNames() const { return m_BlendShapeNames; }
 
   plUInt16 GetAnimatedMapCount() const { return static_cast<plUInt16>(m_AnimatedMapNames.GetCount()); }
   const plHashedString& GetAnimatedMapName(plUInt16 uiIndex) const { return m_AnimatedMapNames[uiIndex]; }
+  plArrayPtr<const plHashedString> GetAnimatedMapNames() const { return m_AnimatedMapNames; }
 
   /// Raw controls that a body rig reads from joint rotations ("<joint>.qx" ... "<joint>.qw"), -1 where absent.
   struct DriverJoint

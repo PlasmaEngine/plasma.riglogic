@@ -1,0 +1,31 @@
+
+# Asset Types
+
+RigLogic Rig;RigLogic Rig
+
+# Import Modes
+
+RigLogic_Rig;RigLogic Rig
+RigLogic_Rig.Tooltip;The face or body rig of a MetaHuman DNA file. Import the same file as a Skeleton and as Animated Meshes for its geometry.
+
+# Component Types
+
+plRigLogicComponent;RigLogic
+
+# Properties
+
+plRigLogicComponent::Rig;Rig
+plRigLogicComponent::Skeleton;Skeleton
+plRigLogicComponent::Body;Body
+plRigLogicComponent::ControlSet;Control Set
+plRigLogicComponent::Lod;LOD
+plRigLogicComponent::ApplyJoints;Apply Joints
+plRigLogicComponent::ApplyBlendShapes;Apply Blend Shapes
+plRigLogicComponent::ApplyAnimatedMaps;Apply Animated Maps
+plRigLogicComponent::Controls;Controls
+plRigLogicRigAssetProperties::DnaFile;DNA File
+
+# Enums
+
+plRigLogicControlSet::Raw;Raw
+plRigLogicControlSet::Gui;GUI

@@ -12,6 +12,11 @@ PL_BEGIN_SUBSYSTEM_DECLARATION(RigLogic, RigLogicPlugin)
     "Core"
   END_SUBSYSTEM_DEPENDENCIES
 
+  ON_CORESYSTEMS_STARTUP
+  {
+    plResourceManager::RegisterResourceForAssetType("RigLogic Rig", plGetStaticRTTI<plRigLogicResource>());
+  }
+
   ON_HIGHLEVELSYSTEMS_SHUTDOWN
   {
     // rigs hold memory from the plugin's allocator, which must outlive them

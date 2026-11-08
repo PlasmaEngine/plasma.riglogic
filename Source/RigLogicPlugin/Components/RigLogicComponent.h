@@ -6,6 +6,7 @@
 #include <Foundation/Types/RangeView.h>
 #include <RendererCore/AnimationSystem/Declarations.h>
 #include <RendererCore/AnimationSystem/SkeletonResource.h>
+#include <RendererCore/Material/MaterialResource.h>
 #include <RigLogicPlugin/Rig/RigLogicResource.h>
 
 struct plMsgAnimationPosePreparing;
@@ -52,8 +53,12 @@ PL_DECLARE_REFLECTABLE_TYPE(PL_RIGLOGICPLUGIN_DLL, plRigLogicControlSet);
 /// Body rigs (rigs whose raw controls are joint rotations, "<joint>.qx" ...): the rig reads the joints' rotations from
 /// the pose being generated and writes its corrective joints back into it. This needs a pose generator on the object.
 ///
-/// Blend shape weights go to every animated mesh on the object whose mesh has morph targets with the rig's channel
-/// names; animated-map (wrinkle) weights go to the materials of those meshes, as parameters named after the maps.
+/// Blend shape weights go to the animated meshes on the object and its children (plMsgSetMorphWeights), which apply the
+/// channels their meshes have. Animated-map (wrinkle) weights go to the materials of those meshes: each material that
+/// has float parameters named after the rig's animated maps, with '.' written as '_' (head_cm1_color.head_wm1_jawOpen
+/// is the parameter head_cm1_color_head_wm1_jawOpen), gets a copy private to this character, whose parameters follow
+/// the rig, while the world simulates (the copies are never part of a saved or exported scene). Materials without such
+/// parameters are left alone.
 ///
 /// Each component owns its own rig instance, so characters sharing a rig asset never affect each other.
 class PL_RIGLOGICPLUGIN_DLL plRigLogicComponent : public plComponent
@@ -135,6 +140,8 @@ private:
   void SendOwnPose();
   void ApplyBlendShapes();
   void ApplyAnimatedMaps();
+  plResult BindAnimatedMapMaterials();
+  void RestoreMaterials();
 
   plRigLogicResourceHandle m_hRig;
   plSkeletonResourceHandle m_hSkeleton;
@@ -150,6 +157,10 @@ private:
   const plSkeleton* m_pMappedSkeleton = nullptr;
   plDynamicArray<plUInt16> m_DnaToSkeleton;
   plDynamicArray<bool> m_SharedWithBody; ///< per skeleton joint: taken from the Body's pose when there is one
+  const plSkeleton* m_pBodyMappedSkeleton = nullptr;
+  const plSkeleton* m_pBodyMappedBodySkeleton = nullptr;
+  plDynamicArray<plUInt16> m_BodyJoint;       ///< per skeleton joint: the Body skeleton's joint of that name
+  plDynamicArray<plUInt16> m_BodyParentJoint; ///< per skeleton joint: the Body skeleton's joint named like its parent
   bool m_bIsBodyRig = false;
 
   bool m_bEvaluated = false;     ///< the rig was evaluated this frame
@@ -158,4 +169,21 @@ private:
   plDynamicArray<plMat4> m_LastModelPose;
   const plSkeleton* m_pLastPoseSkeleton = nullptr;
   plTransform m_LastRootTransform = plTransform::MakeIdentity();
+
+  plDynamicArray<float> m_LastBlendShapeWeights; ///< what the meshes were last sent
+
+  /// A material slot of a mesh on the object, given a copy that this character's animated maps drive.
+  struct MapMaterial
+  {
+    plComponentHandle m_hMesh;
+    plUInt32 m_uiSlot = 0;
+    bool m_bWasOverride = false;           ///< the component set the slot's material (otherwise the mesh's own)
+    plMaterialResourceHandle m_hOriginal;
+    plMaterialResourceHandle m_hInstance;
+    plDynamicArray<plUInt16> m_Maps;       ///< animated maps the material has parameters for
+  };
+  plDynamicArray<plHashedString> m_AnimatedMapParameters; ///< per animated map: its material parameter name
+  plDynamicArray<MapMaterial> m_MapMaterials;
+  bool m_bMapMaterialsBound = false;
+  plDynamicArray<float> m_LastAnimatedMapValues; ///< what the materials were last given
 };

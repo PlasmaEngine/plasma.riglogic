@@ -741,6 +741,113 @@ namespace
     }
   }
 
+  /// Where on the head each animated map acts, to match the maps to the channels of a character's wrinkle region masks.
+  /// For every map: the raw control that raises it most, and the texture-space UV centroid (v down) of the head vertices
+  /// that control moves, weighted by the square of how far they move. Also prints which side of the UV is the character's
+  /// left. Not a check: a report for authoring the mask layout of the MetaHuman skin material.
+  void ReportAnimatedMapRegions(const plDynamicArray<plUInt8>& dna)
+  {
+    plUniquePtr<plRigLogicRig> pRig;
+    if (plRigLogicRig::Create(dna, pRig).Failed())
+      return;
+
+    plDnaMeshBuildOptions options;
+    plMeshResourceDescriptor mesh;
+    plDnaMeshBuildResult result;
+    if (plDnaMeshBuilder::BuildMesh(dna, options, mesh, &result).Failed())
+      return;
+
+    const plMeshBufferResourceDescriptor& mb = mesh.MeshBufferDesc();
+    plUInt32 uiHead = plInvalidIndex;
+    for (plUInt32 s = 0; s < result.m_MeshNames.GetCount(); ++s)
+      if (result.m_MeshNames[s] == "head_lod0_mesh")
+        uiHead = s;
+    if (uiHead == plInvalidIndex)
+      return;
+
+    plHashSet<plUInt32> headSet;
+    const auto& sm = mesh.GetSubMeshes()[uiHead];
+    for (plUInt32 t = sm.m_uiFirstPrimitive; t < sm.m_uiFirstPrimitive + sm.m_uiPrimitiveCount; ++t)
+      for (plUInt32 k = 0; k < 3; ++k)
+        headSet.Insert(GetIndex(mb, t * 3 + k));
+    plDynamicArray<plUInt32> head;
+    for (plUInt32 v : headSet)
+      head.PushBack(v);
+
+    {
+      double fLeftU = 0.0, fRightU = 0.0;
+      plUInt32 uiLeft = 0, uiRight = 0;
+      for (plUInt32 v : head)
+      {
+        // DNA x points to the character's left
+        if (mb.GetPosition(v).x > 1.0f)
+          fLeftU += mb.GetTexCoord0(v).x, ++uiLeft;
+        else if (mb.GetPosition(v).x < -1.0f)
+          fRightU += mb.GetTexCoord0(v).x, ++uiRight;
+      }
+      std::printf("MAPREGION side: character left at mean u %.3f, right at %.3f\n", fLeftU / plMath::Max(1u, uiLeft), fRightU / plMath::Max(1u, uiRight));
+    }
+
+    plRigLogicInstance inst(*pRig);
+    const plUInt16 uiMaps = pRig->GetAnimatedMapCount();
+
+    // per raw control at 1: the animated map outputs
+    plDynamicArray<float> response;
+    response.SetCount(pRig->GetRawControlCount() * uiMaps);
+    for (plUInt16 c = 0; c < pRig->GetRawControlCount(); ++c)
+    {
+      if (pRig->GetRawControlName(c).GetView().StartsWith("CTRL_expressions.") == false)
+        continue;
+      SetRestControls(inst);
+      inst.SetRawControl(c, 1.0f);
+      inst.Evaluate();
+      const auto out = inst.GetAnimatedMapOutputs();
+      for (plUInt16 m = 0; m < uiMaps && m < out.GetCount(); ++m)
+        response[c * uiMaps + m] = out[m];
+    }
+
+    plDynamicArray<plMat4> model;
+    plDynamicArray<plVec3> rest, posed;
+    ComposeModelPose(*pRig, nullptr, model);
+    SkinMesh(mesh, *pRig, model, rest);
+
+    for (plUInt16 m = 0; m < uiMaps; ++m)
+    {
+      plUInt16 uiBest = 0xFFFF;
+      float fBest = 0.0f;
+      for (plUInt16 c = 0; c < pRig->GetRawControlCount(); ++c)
+      {
+        if (response[c * uiMaps + m] > fBest)
+        {
+          fBest = response[c * uiMaps + m];
+          uiBest = c;
+        }
+      }
+      if (uiBest == 0xFFFF)
+      {
+        std::printf("MAPREGION %s: no control raises it\n", pRig->GetAnimatedMapName(m).GetData());
+        continue;
+      }
+
+      SetRestControls(inst);
+      inst.SetRawControl(uiBest, 1.0f);
+      inst.Evaluate();
+      ComposeModelPose(*pRig, &inst, model);
+      SkinMesh(mesh, *pRig, model, posed);
+
+      double fW = 0.0, fU = 0.0, fV = 0.0;
+      for (plUInt32 v : head)
+      {
+        const double d2 = (posed[v] - rest[v]).GetLengthSquared();
+        fW += d2;
+        fU += d2 * mb.GetTexCoord0(v).x;
+        fV += d2 * mb.GetTexCoord0(v).y;
+      }
+      std::printf("MAPREGION %s: %s %.2f uv (%.3f, %.3f)\n", pRig->GetAnimatedMapName(m).GetData(), pRig->GetRawControlName(uiBest).GetData(), fBest,
+        fW > 0.0 ? fU / fW : -1.0, fW > 0.0 ? fV / fW : -1.0);
+    }
+  }
+
   void TestLifecycle(const plDynamicArray<plUInt8>& dna)
   {
     // Rigs and instances created and destroyed repeatedly leave nothing behind in the RigLogic allocator.
@@ -790,6 +897,14 @@ int main(int argc, const char** argv)
       szPoses = argv[i + 1];
     else if (sArg == "--blendshapes")
       szBlendShapes = argv[i + 1];
+    else if (sArg == "--map-regions")
+    {
+      plDynamicArray<plUInt8> face;
+      if (ReadFile(argv[i + 1], face))
+        ReportAnimatedMapRegions(face);
+      plStartup::ShutdownCoreSystems();
+      return 0;
+    }
   }
 
   TestMalformed();

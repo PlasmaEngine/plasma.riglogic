@@ -1,0 +1,263 @@
+[PLATFORMS]
+ALL
+
+[PERMUTATIONS]
+
+HUMAN_MODE
+BLEND_MODE
+RENDER_PASS
+PATH_TRACED_LIGHTING
+PROBE_DIRECT_LIGHTING
+PROBE_DIRECT_LIGHTING_SELECTED
+RESTIR_DIRECT_LIGHTING
+SHADING_MODE
+TWO_SIDED
+FLIP_WINDING
+FORWARD_PASS_WRITE_DEPTH
+MSAA
+CAMERA_MODE
+SHADING_QUALITY
+SHADOW_QUALITY
+VERTEX_SKINNING
+VERTEX_PREV_POSITION
+GAMEOBJECT_VELOCITY
+VELOCITY_OUTPUT
+
+[MATERIALPARAMETER]
+
+// The engine's Human shader (Shaders/Materials/Human.plShader) with MetaHuman's animated maps on the skin: the face rig's
+// wrinkle and colour map weights blend three wrinkle normal maps and three colour maps by Epic's region masks
+// (MetaHumanAnimatedMaps.h). Use HUMAN_MODE Skin for the head; every other mode is the Human shader's own.
+Permutation HUMAN_MODE;
+Permutation BLEND_MODE;
+Permutation SHADING_MODE;
+Permutation TWO_SIDED;
+
+#include <Shaders/Materials/Human/HumanParameters.h>
+
+// --- Animated maps -------------------------------------------------------------------------------
+
+bool UseAnimatedMaps @Default(true) @Group("Animated Maps") @Tier("Base") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm1_01 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm1_msk_01") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm1_02 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm1_msk_02") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm1_03 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm1_msk_03") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm1_04 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm1_msk_04") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm2_01 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm2_msk_01") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm2_02 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm2_msk_02") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm2_03 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm2_msk_03") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm3_01 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm3_msk_01") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm3_02 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm3_msk_02") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedMask_wm13_01 @Group("Animated Maps") @Tier("Base") @Suffix("T_head_wm13_msk_01") @Mode("HUMAN_MODE", "SKIN");
+bool UseAnimatedNormals @Default(false) @Group("Animated Maps") @Tier("Base") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedNormal_wm1 @Group("Animated Maps") @Tier("Base") @Suffix("wrinkle normal map 1") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedNormal_wm2 @Group("Animated Maps") @Tier("Base") @Suffix("wrinkle normal map 2") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedNormal_wm3 @Group("Animated Maps") @Tier("Base") @Suffix("wrinkle normal map 3") @Mode("HUMAN_MODE", "SKIN");
+float AnimatedNormalStrength @Default(1.0) @Clamp(0.0, 2.0) @Group("Animated Maps") @Tier("Advanced") @Mode("HUMAN_MODE", "SKIN");
+bool UseAnimatedColors @Default(false) @Group("Animated Maps") @Tier("Base") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedColor_cm1 @Group("Animated Maps") @Tier("Base") @Suffix("colour map 1") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedColor_cm2 @Group("Animated Maps") @Tier("Base") @Suffix("colour map 2") @Mode("HUMAN_MODE", "SKIN");
+Texture2D AnimatedColor_cm3 @Group("Animated Maps") @Tier("Base") @Suffix("colour map 3") @Mode("HUMAN_MODE", "SKIN");
+float AnimatedMapsDebug @Default(0.0) @Clamp(0.0, 1.0) @Group("Animated Maps") @Tier("Advanced") @Suffix("shows the wrinkle weights: red wm1, green wm2, blue wm3") @Mode("HUMAN_MODE", "SKIN");
+
+// --- Animated map weights: set by plRigLogicComponent each frame, named after the rig's maps --------
+
+float head_cm1_color_head_wm1_browsRaiseInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_browsRaiseInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_browsRaiseOuter_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_browsRaiseOuter_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_blink_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_squintInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_blink_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_squintInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm13_lips_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm13_lips_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm13_lips_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm13_lips_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_purse_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_purse_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_purse_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_purse_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_chinRaise_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_chinRaise_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm1_color_head_wm1_jawOpen @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_browsDown_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_browsDown_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_browsLateral_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_browsLateral_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_noseWrinkler_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_noseWrinkler_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_mouthStretch_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_mouthStretch_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_neckStretch_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm2_color_head_wm2_neckStretch_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseOuter_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseOuter_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseUpper_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_cheekRaiseUpper_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_smile_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm3_smile_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm13_lips_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm13_lips_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm13_lips_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_cm3_color_head_wm13_lips_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_browsRaiseInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_browsRaiseInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_browsRaiseOuter_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_browsRaiseOuter_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_blink_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_squintInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_blink_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_squintInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm13_lips_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm13_lips_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm13_lips_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm13_lips_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_purse_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_purse_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_purse_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_purse_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_chinRaise_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_chinRaise_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm1_normal_head_wm1_jawOpen @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_browsDown_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_browsDown_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_browsLateral_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_browsLateral_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_noseWrinkler_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_noseWrinkler_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_mouthStretch_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_mouthStretch_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_neckStretch_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm2_normal_head_wm2_neckStretch_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseInner_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseInner_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseOuter_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseOuter_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseUpper_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_cheekRaiseUpper_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_smile_L @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm3_smile_R @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm13_lips_UL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm13_lips_UR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm13_lips_DL @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+float head_wm3_normal_head_wm13_lips_DR @Default(0.0) @Group("Animated Map Weights") @Tier("Full") @Mode("HUMAN_MODE", "SKIN");
+
+[MATERIALCONFIG]
+
+#if BLEND_MODE == BLEND_MODE_OPAQUE || BLEND_MODE == BLEND_MODE_MASKED || BLEND_MODE == BLEND_MODE_DITHERED
+RenderDataCategory = LitForwardOpaque
+#else
+RenderDataCategory = LitTransparent
+#endif
+
+[RENDERSTATE]
+
+#include <Shaders/Materials/MaterialState.h>
+
+[MATERIALCONSTANTS]
+
+#include <Shaders/Materials/Human/HumanConstants.h>
+FLOAT1(AnimatedNormalStrength);
+FLOAT1(AnimatedMapsDebug);
+FLOAT1(head_cm1_color_head_wm1_browsRaiseInner_L);
+FLOAT1(head_cm1_color_head_wm1_browsRaiseInner_R);
+FLOAT1(head_cm1_color_head_wm1_browsRaiseOuter_L);
+FLOAT1(head_cm1_color_head_wm1_browsRaiseOuter_R);
+FLOAT1(head_cm1_color_head_wm1_blink_L);
+FLOAT1(head_cm1_color_head_wm1_squintInner_L);
+FLOAT1(head_cm1_color_head_wm1_blink_R);
+FLOAT1(head_cm1_color_head_wm1_squintInner_R);
+FLOAT1(head_cm1_color_head_wm13_lips_UL);
+FLOAT1(head_cm1_color_head_wm13_lips_UR);
+FLOAT1(head_cm1_color_head_wm13_lips_DL);
+FLOAT1(head_cm1_color_head_wm13_lips_DR);
+FLOAT1(head_cm1_color_head_wm1_purse_UL);
+FLOAT1(head_cm1_color_head_wm1_purse_UR);
+FLOAT1(head_cm1_color_head_wm1_purse_DL);
+FLOAT1(head_cm1_color_head_wm1_purse_DR);
+FLOAT1(head_cm1_color_head_wm1_chinRaise_L);
+FLOAT1(head_cm1_color_head_wm1_chinRaise_R);
+FLOAT1(head_cm1_color_head_wm1_jawOpen);
+FLOAT1(head_cm2_color_head_wm2_browsDown_L);
+FLOAT1(head_cm2_color_head_wm2_browsDown_R);
+FLOAT1(head_cm2_color_head_wm2_browsLateral_L);
+FLOAT1(head_cm2_color_head_wm2_browsLateral_R);
+FLOAT1(head_cm2_color_head_wm2_noseWrinkler_L);
+FLOAT1(head_cm2_color_head_wm2_noseWrinkler_R);
+FLOAT1(head_cm2_color_head_wm2_mouthStretch_L);
+FLOAT1(head_cm2_color_head_wm2_mouthStretch_R);
+FLOAT1(head_cm2_color_head_wm2_neckStretch_L);
+FLOAT1(head_cm2_color_head_wm2_neckStretch_R);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseInner_L);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseInner_R);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseOuter_L);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseOuter_R);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseUpper_L);
+FLOAT1(head_cm3_color_head_wm3_cheekRaiseUpper_R);
+FLOAT1(head_cm3_color_head_wm3_smile_L);
+FLOAT1(head_cm3_color_head_wm3_smile_R);
+FLOAT1(head_cm3_color_head_wm13_lips_UL);
+FLOAT1(head_cm3_color_head_wm13_lips_UR);
+FLOAT1(head_cm3_color_head_wm13_lips_DL);
+FLOAT1(head_cm3_color_head_wm13_lips_DR);
+FLOAT1(head_wm1_normal_head_wm1_browsRaiseInner_L);
+FLOAT1(head_wm1_normal_head_wm1_browsRaiseInner_R);
+FLOAT1(head_wm1_normal_head_wm1_browsRaiseOuter_L);
+FLOAT1(head_wm1_normal_head_wm1_browsRaiseOuter_R);
+FLOAT1(head_wm1_normal_head_wm1_blink_L);
+FLOAT1(head_wm1_normal_head_wm1_squintInner_L);
+FLOAT1(head_wm1_normal_head_wm1_blink_R);
+FLOAT1(head_wm1_normal_head_wm1_squintInner_R);
+FLOAT1(head_wm1_normal_head_wm13_lips_UL);
+FLOAT1(head_wm1_normal_head_wm13_lips_UR);
+FLOAT1(head_wm1_normal_head_wm13_lips_DL);
+FLOAT1(head_wm1_normal_head_wm13_lips_DR);
+FLOAT1(head_wm1_normal_head_wm1_purse_UL);
+FLOAT1(head_wm1_normal_head_wm1_purse_UR);
+FLOAT1(head_wm1_normal_head_wm1_purse_DL);
+FLOAT1(head_wm1_normal_head_wm1_purse_DR);
+FLOAT1(head_wm1_normal_head_wm1_chinRaise_L);
+FLOAT1(head_wm1_normal_head_wm1_chinRaise_R);
+FLOAT1(head_wm1_normal_head_wm1_jawOpen);
+FLOAT1(head_wm2_normal_head_wm2_browsDown_L);
+FLOAT1(head_wm2_normal_head_wm2_browsDown_R);
+FLOAT1(head_wm2_normal_head_wm2_browsLateral_L);
+FLOAT1(head_wm2_normal_head_wm2_browsLateral_R);
+FLOAT1(head_wm2_normal_head_wm2_noseWrinkler_L);
+FLOAT1(head_wm2_normal_head_wm2_noseWrinkler_R);
+FLOAT1(head_wm2_normal_head_wm2_mouthStretch_L);
+FLOAT1(head_wm2_normal_head_wm2_mouthStretch_R);
+FLOAT1(head_wm2_normal_head_wm2_neckStretch_L);
+FLOAT1(head_wm2_normal_head_wm2_neckStretch_R);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseInner_L);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseInner_R);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseOuter_L);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseOuter_R);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseUpper_L);
+FLOAT1(head_wm3_normal_head_wm3_cheekRaiseUpper_R);
+FLOAT1(head_wm3_normal_head_wm3_smile_L);
+FLOAT1(head_wm3_normal_head_wm3_smile_R);
+FLOAT1(head_wm3_normal_head_wm13_lips_UL);
+FLOAT1(head_wm3_normal_head_wm13_lips_UR);
+FLOAT1(head_wm3_normal_head_wm13_lips_DL);
+FLOAT1(head_wm3_normal_head_wm13_lips_DR);
+BOOL1(UseAnimatedMaps);
+BOOL1(UseAnimatedNormals);
+BOOL1(UseAnimatedColors);
+
+[VERTEXSHADER]
+
+#include <Shaders/Materials/Human/HumanVertexShader.h>
+
+[PIXELSHADER]
+
+#include <Shaders/Materials/Human/HumanPixelShader.h>
+
+#if HUMAN_MODE == HUMAN_MODE_SKIN
+  #define HUMAN_SKIN_EXTENSION
+  #include <Shaders/Materials/MetaHuman/MetaHumanAnimatedMaps.h>
+#endif
+
+#include <Shaders/Materials/Human/HumanModes.h>

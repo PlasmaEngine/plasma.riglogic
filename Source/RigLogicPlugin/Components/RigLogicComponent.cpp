@@ -7,6 +7,8 @@
 #include <GameEngine/Animation/Skeletal/LodAnimatedMeshComponent.h>
 #include <RendererCore/AnimationSystem/AnimationPose.h>
 #include <RendererCore/AnimationSystem/Skeleton.h>
+#include <RendererCore/Meshes/MeshComponentBase.h>
+#include <RendererCore/Meshes/MeshDeformation.h>
 #include <RigLogicPlugin/Components/RigLogicComponent.h>
 
 #include <ozz/animation/runtime/local_to_model_job.h>
@@ -222,8 +224,12 @@ void plRigLogicComponent::OnActivated()
 
 void plRigLogicComponent::OnDeactivated()
 {
+  RestoreMaterials();
+  m_LastBlendShapeWeights.Clear();
   m_pInstance.Clear();
   m_pMappedSkeleton = nullptr;
+  m_pBodyMappedSkeleton = nullptr;
+  m_pBodyMappedBodySkeleton = nullptr;
   m_LastModelPose.Clear();
   m_pLastPoseSkeleton = nullptr;
 
@@ -339,6 +345,11 @@ bool plRigLogicComponent::EnsureInstance()
   m_pInstance.Clear();
   m_pMappedSkeleton = nullptr;
   m_uiRigResourceChangeCounter = pRig->GetCurrentResourceChangeCounter();
+
+  // another rig may have other channels and maps
+  RestoreMaterials();
+  m_AnimatedMapParameters.Clear();
+  m_LastBlendShapeWeights.Clear();
 
   plRigLogicRig* pRigData = pRig->GetRig();
   if (pRigData == nullptr)
@@ -604,22 +615,37 @@ void plRigLogicComponent::SendOwnPose()
     const plSkeleton& bodySkeleton = *pBody->GetLastPoseSkeleton();
     const plArrayPtr<const plMat4> bodyPose = pBody->GetLastModelPose();
 
+    // which of this skeleton's joints the body has, and the body's index of each and of its parent: by name, once per
+    // pair of skeletons
+    if (m_pBodyMappedSkeleton != &skeleton || m_pBodyMappedBodySkeleton != &bodySkeleton)
+    {
+      m_pBodyMappedSkeleton = &skeleton;
+      m_pBodyMappedBodySkeleton = &bodySkeleton;
+      m_BodyJoint.SetCount(uiNumJoints);
+      m_BodyParentJoint.SetCount(uiNumJoints);
+      for (plUInt16 j = 0; j < uiNumJoints; ++j)
+      {
+        m_BodyJoint[j] = bodySkeleton.FindJointByName(skeleton.GetJointByIndex(j).GetName());
+        const plUInt16 uiParent = skeleton.GetJointByIndex(j).GetParentIndex();
+        m_BodyParentJoint[j] = uiParent != plInvalidJointIndex ? bodySkeleton.FindJointByName(skeleton.GetJointByIndex(uiParent).GetName()) : plInvalidJointIndex;
+      }
+    }
+
     if (m_SharedWithBody.GetCount() != uiNumJoints)
       m_SharedWithBody.SetCount(uiNumJoints, false);
 
     for (plUInt16 j = 0; j < uiNumJoints; ++j)
     {
-      const plUInt16 uiBodyJoint = bodySkeleton.FindJointByName(skeleton.GetJointByIndex(j).GetName());
+      const plUInt16 uiBodyJoint = m_BodyJoint[j];
       m_SharedWithBody[j] = uiBodyJoint != plInvalidJointIndex && uiBodyJoint < bodyPose.GetCount();
       if (!m_SharedWithBody[j])
         continue;
 
-      const plUInt16 uiParent = skeleton.GetJointByIndex(j).GetParentIndex();
       plMat4 mLocal = bodyPose[uiBodyJoint];
 
-      if (uiParent != plInvalidJointIndex)
+      if (skeleton.GetJointByIndex(j).GetParentIndex() != plInvalidJointIndex)
       {
-        const plUInt16 uiBodyParent = bodySkeleton.FindJointByName(skeleton.GetJointByIndex(uiParent).GetName());
+        const plUInt16 uiBodyParent = m_BodyParentJoint[j];
         if (uiBodyParent == plInvalidJointIndex || uiBodyParent >= bodyPose.GetCount())
         {
           m_SharedWithBody[j] = false;
@@ -660,8 +686,186 @@ void plRigLogicComponent::SendOwnPose()
 
 void plRigLogicComponent::ApplyBlendShapes()
 {
+  const plRigLogicRig& rig = m_pInstance->GetRig();
+  const plArrayPtr<const float> weights = m_pInstance->GetBlendShapeOutputs();
+  const plUInt32 uiCount = plMath::Min(weights.GetCount(), static_cast<plUInt32>(rig.GetBlendShapeChannelCount()));
+  if (uiCount == 0)
+    return;
+
+  // the meshes keep the weights until they change
+  if (m_LastBlendShapeWeights.GetCount() == uiCount && plMemoryUtils::IsEqual(m_LastBlendShapeWeights.GetData(), weights.GetPtr(), uiCount))
+    return;
+
+  m_LastBlendShapeWeights = weights.GetSubArray(0, uiCount);
+
+  plMsgSetMorphWeights msg;
+  msg.m_Channels = rig.GetBlendShapeChannelNames().GetSubArray(0, uiCount);
+  msg.m_Weights = m_LastBlendShapeWeights;
+  GetOwner()->SendMessageRecursive(msg);
+}
+
+namespace
+{
+  void CollectMeshComponents(plGameObject* pObject, plDynamicArray<plMeshComponentBase*>& ref_meshes)
+  {
+    plHybridArray<plMeshComponentBase*, 4> meshes;
+    pObject->TryGetComponentsOfBaseType(meshes);
+    ref_meshes.PushBackRange(meshes);
+
+    for (auto it = pObject->GetChildren(); it.IsValid(); ++it)
+      CollectMeshComponents(it, ref_meshes);
+  }
+} // namespace
+
+plResult plRigLogicComponent::BindAnimatedMapMaterials()
+{
+  const plRigLogicRig& rig = m_pInstance->GetRig();
+  if (m_AnimatedMapParameters.GetCount() != rig.GetAnimatedMapCount())
+  {
+    m_AnimatedMapParameters.SetCount(rig.GetAnimatedMapCount());
+    plStringBuilder sName;
+    for (plUInt16 i = 0; i < rig.GetAnimatedMapCount(); ++i)
+    {
+      sName = rig.GetAnimatedMapName(i).GetView();
+      sName.ReplaceAll(".", "_");
+      m_AnimatedMapParameters[i].Assign(sName);
+    }
+  }
+
+  plHybridArray<plMeshComponentBase*, 8> meshes;
+  CollectMeshComponents(GetOwner(), meshes);
+
+  plDynamicArray<MapMaterial> found;
+  for (plMeshComponentBase* pMesh : meshes)
+  {
+    if (!pMesh->GetMesh().IsValid())
+      continue;
+
+    // the slots are only known once the mesh is in, and the parameters once its materials are
+    plResourceLock<plMeshResource> pMeshResource(pMesh->GetMesh(), plResourceAcquireMode::AllowLoadingFallback);
+    if (pMeshResource.GetAcquireResult() != plResourceAcquireResult::Final)
+      return PL_FAILURE;
+
+    for (plUInt32 uiSlot = 0; uiSlot < pMeshResource->GetMaterials().GetCount(); ++uiSlot)
+    {
+      MapMaterial material;
+      material.m_hMesh = pMesh->GetHandle();
+      material.m_uiSlot = uiSlot;
+      material.m_bWasOverride = pMesh->GetMaterial(uiSlot).IsValid();
+      material.m_hOriginal = material.m_bWasOverride ? pMesh->GetMaterial(uiSlot) : pMeshResource->GetMaterials()[uiSlot];
+      if (!material.m_hOriginal.IsValid())
+        continue;
+
+      plResourceLock<plMaterialResource> pOriginal(material.m_hOriginal, plResourceAcquireMode::AllowLoadingFallback);
+      if (pOriginal.GetAcquireResult() != plResourceAcquireResult::Final)
+        return PL_FAILURE;
+
+      // loaded materials are flattened: the parameters of the whole base chain are here
+      const auto& parameters = pOriginal->GetCurrentDesc().m_Parameters;
+      for (plUInt16 uiMap = 0; uiMap < m_AnimatedMapParameters.GetCount(); ++uiMap)
+      {
+        for (const auto& parameter : parameters)
+        {
+          if (parameter.m_Name == m_AnimatedMapParameters[uiMap])
+          {
+            material.m_Maps.PushBack(uiMap);
+            break;
+          }
+        }
+      }
+
+      if (!material.m_Maps.IsEmpty())
+        found.PushBack(std::move(material));
+    }
+  }
+
+  static plAtomicInteger32 s_iInstanceCounter;
+  for (MapMaterial& material : found)
+  {
+    plStringBuilder sName;
+    sName.SetFormat("RigLogicAnimatedMaps_{}", s_iInstanceCounter.Increment());
+
+    plMaterialResourceDescriptor desc;
+    desc.m_hBaseMaterial = material.m_hOriginal;
+    material.m_hInstance = plResourceManager::CreateResource<plMaterialResource>(sName, std::move(desc), sName);
+
+    plMeshComponentBase* pMesh = nullptr;
+    if (GetWorld()->TryGetComponent(material.m_hMesh, pMesh))
+      pMesh->SetMaterial(material.m_uiSlot, material.m_hInstance);
+  }
+
+  m_MapMaterials = std::move(found);
+  m_LastAnimatedMapValues.Clear();
+
+  plUInt32 uiDriven = 0;
+  for (const MapMaterial& material : m_MapMaterials)
+    uiDriven += material.m_Maps.GetCount();
+  plLog::Dev("RigLogic component on '{}': {} material slots take {} animated-map parameters from the rig's {} maps.", GetOwner()->GetName(), m_MapMaterials.GetCount(), uiDriven, m_AnimatedMapParameters.GetCount());
+  return PL_SUCCESS;
+}
+
+void plRigLogicComponent::RestoreMaterials()
+{
+  for (const MapMaterial& material : m_MapMaterials)
+  {
+    plMeshComponentBase* pMesh = nullptr;
+    if (GetWorld()->TryGetComponent(material.m_hMesh, pMesh))
+    {
+      // an empty handle makes the slot use the mesh's own material again
+      pMesh->SetMaterial(material.m_uiSlot, material.m_bWasOverride ? material.m_hOriginal : plMaterialResourceHandle());
+    }
+  }
+
+  m_MapMaterials.Clear();
+  m_bMapMaterialsBound = false;
+  m_LastAnimatedMapValues.Clear();
 }
 
 void plRigLogicComponent::ApplyAnimatedMaps()
 {
+  if (m_pInstance->GetRig().GetAnimatedMapCount() == 0)
+    return;
+
+  // The private materials are runtime state. The editor exports a scene from its (not simulating) world, so swapping
+  // the meshes' materials there would write them into the scene, where they do not exist.
+  if (!GetWorld()->GetWorldSimulationEnabled())
+  {
+    if (m_bMapMaterialsBound)
+      RestoreMaterials();
+    return;
+  }
+
+  if (!m_bMapMaterialsBound)
+  {
+    if (BindAnimatedMapMaterials().Failed())
+      return;
+
+    m_bMapMaterialsBound = true;
+  }
+
+  if (m_MapMaterials.IsEmpty())
+    return;
+
+  const plArrayPtr<const float> values = m_pInstance->GetAnimatedMapOutputs();
+  if (m_LastAnimatedMapValues.GetCount() == values.GetCount() && plMemoryUtils::IsEqual(m_LastAnimatedMapValues.GetData(), values.GetPtr(), values.GetCount()))
+    return;
+
+  m_LastAnimatedMapValues = values;
+
+  for (const MapMaterial& material : m_MapMaterials)
+  {
+    plResourceLock<plMaterialResource> pMaterial(material.m_hInstance, plResourceAcquireMode::AllowLoadingFallback);
+    if (pMaterial.GetAcquireResult() != plResourceAcquireResult::Final)
+    {
+      // try all of them again next frame
+      m_LastAnimatedMapValues.Clear();
+      continue;
+    }
+
+    for (plUInt16 uiMap : material.m_Maps)
+    {
+      if (uiMap < values.GetCount())
+        pMaterial->SetParameter(m_AnimatedMapParameters[uiMap], values[uiMap]);
+    }
+  }
 }
