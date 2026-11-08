@@ -3,6 +3,8 @@
 #include <Foundation/Logging/Log.h>
 #include <Foundation/Memory/Allocator.h>
 #include <Foundation/Memory/AllocatorWithPolicy.h>
+#include <Foundation/Memory/CommonAllocators.h>
+#include <RigLogicPlugin/Rig/RigLogicDnaFile.h>
 #include <RigLogicPlugin/Rig/RigLogicRig.h>
 
 #include <dna/BinaryStreamReader.h>
@@ -157,6 +159,38 @@ namespace
       out.m_Warnings.PushBack("The DNA is in metres: set the skeleton asset's uniform scaling to 1 instead of 0.01.");
   }
 } // namespace
+
+//////////////////////////////////////////////////////////////////////////
+
+plRigLogicDnaFile::~plRigLogicDnaFile()
+{
+  if (m_pReader != nullptr)
+    dna::BinaryStreamReader::destroy(m_pReader);
+  if (m_pStream != nullptr)
+    trio::MemoryStream::destroy(m_pStream);
+}
+
+plResult plRigLogicDnaFile::Load(plArrayPtr<const plUInt8> dnaBytes, plUInt32 uiLayers, plString& out_sError)
+{
+  PL_ASSERT_DEV(m_pReader == nullptr, "Load once");
+  m_pReader = ReadDna(dnaBytes, static_cast<dna::DataLayer>(uiLayers), m_pStream, out_sError);
+  return m_pReader != nullptr ? PL_SUCCESS : PL_FAILURE;
+}
+
+const dna::Reader& plRigLogicDnaFile::Get() const
+{
+  return *m_pReader;
+}
+
+plUInt32 plRigLogicDnaFile::GetAllLayers()
+{
+  return static_cast<plUInt32>(dna::DataLayer::All);
+}
+
+plUInt32 plRigLogicDnaFile::GetGeometryLayers()
+{
+  return static_cast<plUInt32>(dna::DataLayer::Geometry);
+}
 
 //////////////////////////////////////////////////////////////////////////
 

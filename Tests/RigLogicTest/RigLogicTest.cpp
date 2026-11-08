@@ -6,6 +6,11 @@
 #include <Foundation/Strings/StringBuilder.h>
 #include <Foundation/Threading/TaskSystem.h>
 #include <Foundation/Time/Stopwatch.h>
+#include <Foundation/IO/MemoryStream.h>
+#include <RendererCore/AnimationSystem/EditableSkeleton.h>
+#include <RendererCore/Meshes/MeshResourceDescriptor.h>
+#include <RigLogicPlugin/Import/DnaMeshBuilder.h>
+#include <RigLogicPlugin/Rig/RigLogicDnaFile.h>
 #include <RigLogicPlugin/Rig/RigLogicRig.h>
 
 #include <dna/BinaryStreamReader.h>
@@ -402,6 +407,340 @@ namespace
     }
   }
 
+  /// Index uiIndex of the mesh's triangle list, 16 or 32 bits wide.
+  plUInt32 GetIndex(const plMeshBufferResourceDescriptor& mb, plUInt32 uiIndex)
+  {
+    const plArrayPtr<const plUInt8> data = mb.GetIndexBufferData();
+    return mb.Uses32BitIndices() ? reinterpret_cast<const plUInt32*>(data.GetPtr())[uiIndex] : reinterpret_cast<const plUInt16*>(data.GetPtr())[uiIndex];
+  }
+
+  /// Model-space transforms of every DNA joint for the rig's current outputs (neutral composed with the deltas).
+  void ComposeModelPose(const plRigLogicRig& rig, const plRigLogicInstance* pInst, plDynamicArray<plMat4>& out_model)
+  {
+    const auto neutral = rig.GetNeutralJointValues();
+    const plUInt16 uiCount = rig.GetJointCount();
+    plDynamicArray<plTransform> local;
+    local.SetCount(uiCount);
+    for (plUInt16 j = 0; j < uiCount; ++j)
+    {
+      const float* n = &neutral[j * plRigLogicRig::s_uiAttributesPerJoint];
+      float t[3], q[4], s[3];
+      if (pInst != nullptr)
+      {
+        plRigLogicComposeJoint(n, &pInst->GetJointOutputs()[j * plRigLogicRig::s_uiAttributesPerJoint], t, q, s);
+      }
+      else
+      {
+        const float id[10] = {0, 0, 0, 0, 0, 0, 1, 0, 0, 0};
+        plRigLogicComposeJoint(n, id, t, q, s);
+      }
+      local[j] = plTransform(plVec3(t[0], t[1], t[2]), plQuat(q[0], q[1], q[2], q[3]), plVec3(s[0], s[1], s[2]));
+    }
+
+    out_model.SetCount(uiCount);
+    plDynamicArray<bool> done;
+    done.SetCount(uiCount, false);
+    auto resolve = [&](auto& self, plUInt16 j) -> void
+    {
+      if (done[j])
+        return;
+      const plUInt16 p = rig.GetJointParent(j);
+      if (p == j || p >= uiCount)
+        out_model[j] = local[j].GetAsMat4();
+      else
+      {
+        self(self, p);
+        out_model[j] = out_model[p] * local[j].GetAsMat4();
+      }
+      done[j] = true;
+    };
+    for (plUInt16 j = 0; j < uiCount; ++j)
+      resolve(resolve, j);
+  }
+
+  /// Full-influence linear blend skinning of a built mesh on the CPU, with model-space joint matrices by DNA joint.
+  void SkinMesh(const plMeshResourceDescriptor& mesh, const plRigLogicRig& rig, const plDynamicArray<plMat4>& model, plDynamicArray<plVec3>& out_positions)
+  {
+    const plMeshDeformationData* pDef = mesh.GetDeformationData();
+    const plMeshBufferResourceDescriptor& mb = mesh.MeshBufferDesc();
+
+    plDynamicArray<plMat4> skin;
+    skin.SetCount(mesh.m_Bones.GetCount());
+    for (auto it : mesh.m_Bones)
+    {
+      plUInt16 uiJoint = 0xFFFF;
+      for (plUInt16 j = 0; j < rig.GetJointCount(); ++j)
+      {
+        if (rig.GetJointName(j) == it.Key())
+          uiJoint = j;
+      }
+      skin[it.Value().m_uiBoneIndex] = uiJoint != 0xFFFF ? model[uiJoint] * it.Value().m_GlobalInverseRestPoseMatrix : plMat4::MakeIdentity();
+    }
+
+    out_positions.SetCount(mb.GetVertexCount());
+    for (plUInt32 v = 0; v < mb.GetVertexCount(); ++v)
+    {
+      const plVec3 p = mb.GetPosition(v);
+      plVec3 acc = plVec3::MakeZero();
+      for (plUInt32 i = pDef->m_InfluenceOffsets[v]; i < pDef->m_InfluenceOffsets[v + 1]; ++i)
+        acc += (skin[pDef->m_Influences[i].m_uiBone] * p) * pDef->m_Influences[i].m_fWeight;
+      out_positions[v] = acc;
+    }
+  }
+
+  void TestMeshBuilder(const plDynamicArray<plUInt8>& dna)
+  {
+    plDynamicArray<plDynamicArray<plString>> lods;
+    Check(plDnaMeshBuilder::ListMeshes(dna, lods).Succeeded() && lods.GetCount() == 8, "the face DNA lists meshes for 8 LODs", lods.GetCount());
+
+    plEditableSkeleton skeleton;
+    Check(plDnaMeshBuilder::BuildSkeleton(dna, skeleton).Succeeded(), "a skeleton is built from the face DNA");
+
+    plUInt32 uiJoints = 0;
+    auto count = [&](auto& self, const plEditableSkeletonJoint* pJoint) -> void
+    {
+      ++uiJoints;
+      for (auto* c : pJoint->m_Children)
+        self(self, c);
+    };
+    for (auto* c : skeleton.m_Children)
+      count(count, c);
+    Check(uiJoints == 870 && skeleton.m_Children.GetCount() == 1, "the skeleton has the DNA's 870 joints under one root", uiJoints);
+
+    plUniquePtr<plRigLogicRig> pRig;
+    if (plRigLogicRig::Create(dna, pRig).Failed())
+      return;
+
+    // the skeleton's rest pose is the evaluator's neutral pose, value for value
+    {
+      plHashTable<plHashedString, const plEditableSkeletonJoint*> byName;
+      auto collect = [&](auto& self, const plEditableSkeletonJoint* pJoint) -> void
+      {
+        byName.Insert(pJoint->m_sName, pJoint);
+        for (auto* c : pJoint->m_Children)
+          self(self, c);
+      };
+      for (auto* c : skeleton.m_Children)
+        collect(collect, c);
+
+      float fWorst = 0.0f;
+      const auto neutral = pRig->GetNeutralJointValues();
+      for (plUInt16 j = 0; j < pRig->GetJointCount(); ++j)
+      {
+        const plEditableSkeletonJoint* pJoint = nullptr;
+        if (!byName.TryGetValue(pRig->GetJointName(j), pJoint))
+        {
+          fWorst = 1e30f;
+          continue;
+        }
+        const float* n = &neutral[j * plRigLogicRig::s_uiAttributesPerJoint];
+        const plTransform& t = pJoint->m_LocalTransform;
+        const float d[7] = {t.m_vPosition.x - n[0], t.m_vPosition.y - n[1], t.m_vPosition.z - n[2], t.m_qRotation.x - n[3], t.m_qRotation.y - n[4], t.m_qRotation.z - n[5],
+          t.m_qRotation.w - n[6]};
+        for (float f : d)
+          fWorst = plMath::Max(fWorst, plMath::Abs(f));
+      }
+      Check(fWorst == 0.0f, "the skeleton's rest pose equals RigLogic's neutral joint values exactly", fWorst);
+    }
+
+    plDnaMeshBuildOptions options;
+    plMeshResourceDescriptor mesh;
+    plDnaMeshBuildResult result;
+    plStopwatch sw;
+    const bool bBuilt = plDnaMeshBuilder::BuildMesh(dna, options, mesh, &result).Succeeded();
+    Check(bBuilt, "the face LOD 0 meshes are built", sw.GetRunningTotal().GetMilliseconds());
+    if (!bBuilt)
+      return;
+
+    Check(result.m_MeshNames.GetCount() == 9 && result.m_MaterialNames[0] == "head", "LOD 0 has 9 meshes, the first material slot is 'head'", result.m_MeshNames.GetCount());
+    Info("face LOD 0 vertices", result.m_uiVertices);
+    Info("face LOD 0 triangles", result.m_uiTriangles);
+    Info("face LOD 0 bones", result.m_uiBones);
+    Info("face LOD 0 max influences", result.m_uiMaxInfluences);
+    Info("face LOD 0 vertices with more than 4 influences", result.m_uiVerticesOverFourInfluences);
+    Check(result.m_uiMaxInfluences == 12, "every influence is kept (up to 12)", result.m_uiMaxInfluences);
+    Check(mesh.GetDeformationData() != nullptr && mesh.GetDeformationData()->HasInfluences(), "the influences are in the mesh's deformation data");
+
+    // where the eyes are: the eye joints sit at the centre of the eyeball meshes
+    {
+      plDynamicArray<plMat4> model;
+      ComposeModelPose(*pRig, nullptr, model);
+
+      plUInt32 uiEyeMesh = plInvalidIndex;
+      for (plUInt32 s = 0; s < result.m_MeshNames.GetCount(); ++s)
+        if (result.m_MeshNames[s] == "eyeLeft_lod0_mesh")
+          uiEyeMesh = s;
+
+      plUInt16 uiEyeJoint = 0xFFFF;
+      for (plUInt16 j = 0; j < pRig->GetJointCount(); ++j)
+        if (pRig->GetJointName(j) == plTempHashedString("FACIAL_L_Eye"))
+          uiEyeJoint = j;
+
+      if (uiEyeMesh != plInvalidIndex && uiEyeJoint != 0xFFFF)
+      {
+        const auto& sm = mesh.GetSubMeshes()[uiEyeMesh];
+        const plMeshBufferResourceDescriptor& mb = mesh.MeshBufferDesc();
+        plVec3 vMin(1e9f), vMax(-1e9f);
+        for (plUInt32 t = sm.m_uiFirstPrimitive; t < sm.m_uiFirstPrimitive + sm.m_uiPrimitiveCount; ++t)
+        {
+          for (plUInt32 k = 0; k < 3; ++k)
+          {
+            const plVec3 p = mb.GetPosition(GetIndex(mb, t * 3 + k));
+            vMin = vMin.CompMin(p);
+            vMax = vMax.CompMax(p);
+          }
+        }
+        const plVec3 vCentre = (vMin + vMax) * 0.5f;
+        const float fDist = (model[uiEyeJoint].GetTranslationVector() - vCentre).GetLength();
+        Info("eyeball diameter (cm)", (vMax - vMin).y);
+        Check(fDist < 0.3f, "the left eye joint sits at the eyeball's centre (cm)", fDist);
+      }
+      else
+      {
+        Check(false, "the left eye mesh and joint exist");
+      }
+
+      // neutral skinning with all influences reproduces the bind pose
+      plDynamicArray<plVec3> skinned;
+      SkinMesh(mesh, *pRig, model, skinned);
+      float fWorst = 0.0f;
+      for (plUInt32 v = 0; v < skinned.GetCount(); ++v)
+        fWorst = plMath::Max(fWorst, (skinned[v] - mesh.MeshBufferDesc().GetPosition(v)).GetLength());
+      Check(fWorst < 1e-3f, "skinning the neutral pose reproduces the mesh (cm)", fWorst);
+
+      // jawOpen moves the lower teeth down and leaves the upper teeth
+      plRigLogicInstance inst(*pRig);
+      SetRestControls(inst);
+      inst.SetRawControl(pRig->FindRawControl(plTempHashedString("CTRL_expressions.jawOpen")), 1.0f);
+      inst.Evaluate();
+      plDynamicArray<plMat4> jawModel;
+      ComposeModelPose(*pRig, &inst, jawModel);
+      plDynamicArray<plVec3> jaw;
+      SkinMesh(mesh, *pRig, jawModel, jaw);
+
+      plUInt32 uiTeeth = plInvalidIndex;
+      for (plUInt32 s = 0; s < result.m_MeshNames.GetCount(); ++s)
+        if (result.m_MeshNames[s] == "teeth_lod0_mesh")
+          uiTeeth = s;
+      if (uiTeeth != plInvalidIndex)
+      {
+        const auto& sm = mesh.GetSubMeshes()[uiTeeth];
+        const plMeshBufferResourceDescriptor& mb = mesh.MeshBufferDesc();
+        float fMaxDrop = 0.0f, fMinDrop = 1e9f;
+        for (plUInt32 t = sm.m_uiFirstPrimitive; t < sm.m_uiFirstPrimitive + sm.m_uiPrimitiveCount; ++t)
+        {
+          for (plUInt32 k = 0; k < 3; ++k)
+          {
+            const plUInt32 v = GetIndex(mb, t * 3 + k);
+            const float fDrop = mesh.MeshBufferDesc().GetPosition(v).y - jaw[v].y; // DNA y is up
+            fMaxDrop = plMath::Max(fMaxDrop, fDrop);
+            fMinDrop = plMath::Min(fMinDrop, fDrop);
+          }
+        }
+        Info("jawOpen: largest downward motion of a tooth vertex (cm)", fMaxDrop);
+        Info("jawOpen: smallest downward motion of a tooth vertex (cm)", fMinDrop);
+        Check(fMaxDrop > 1.0f && fMinDrop < 0.05f, "jawOpen lowers the lower teeth and leaves the upper teeth");
+      }
+    }
+
+    // deformation data survives the mesh file
+    {
+      plDefaultMemoryStreamStorage storage;
+      plMemoryStreamWriter writer(&storage);
+      mesh.Save(writer);
+      plMemoryStreamReader reader(&storage);
+      plMeshResourceDescriptor loaded;
+      const bool bLoaded = loaded.Load(reader).Succeeded();
+      const plMeshDeformationData* a = mesh.GetDeformationData();
+      const plMeshDeformationData* b = loaded.GetDeformationData();
+      Check(bLoaded && b != nullptr && a->m_Influences.GetCount() == b->m_Influences.GetCount() && a->m_InfluenceOffsets == b->m_InfluenceOffsets,
+        "the mesh file keeps all influences", b ? b->m_Influences.GetCount() : 0);
+    }
+  }
+
+  void TestBlendShapeMesh(const char* szPath)
+  {
+    plDynamicArray<plUInt8> dna;
+    if (!ReadFile(szPath, dna))
+    {
+      std::printf("SKIP  blend shape mesh: %s not readable\n", szPath);
+      return;
+    }
+
+    plDnaMeshBuildOptions options;
+    options.m_IncludeTags.PushBack("M");
+    plMeshResourceDescriptor mesh;
+    plDnaMeshBuildResult result;
+    const bool bBuilt = plDnaMeshBuilder::BuildMesh(dna, options, mesh, &result).Succeeded();
+    Check(bBuilt, "the blend shape test DNA's meshes are built");
+    if (!bBuilt)
+      return;
+
+    const plMeshDeformationData* pDef = mesh.GetDeformationData();
+    Check(pDef != nullptr && pDef->HasMorphTargets() && result.m_uiMorphTargets == 4, "its 4 blend shape targets become morph targets", result.m_uiMorphTargets);
+    if (pDef == nullptr || !pDef->HasMorphTargets())
+      return;
+
+    plUniquePtr<plRigLogicRig> pRig;
+    if (plRigLogicRig::Create(dna, pRig).Succeeded())
+    {
+      bool bNamesMatch = pDef->m_MorphChannels.GetCount() == pRig->GetBlendShapeChannelCount();
+      for (plUInt32 c = 0; bNamesMatch && c < pDef->m_MorphChannels.GetCount(); ++c)
+        bNamesMatch = pDef->m_MorphChannels[c] == pRig->GetBlendShapeChannelName(static_cast<plUInt16>(c));
+      Check(bNamesMatch, "morph channels are the rig's blend shape channels, in the rig's order", pDef->m_MorphChannels.GetCount());
+    }
+
+    // weight 1 on every channel reproduces the DNA's target positions
+    {
+      plRigLogicDnaFile file;
+      plString sError;
+      file.Load(dna, plRigLogicDnaFile::GetAllLayers(), sError).IgnoreResult();
+      float fWorst = 0.0f;
+      plUInt32 uiChecked = 0;
+      const dna::Reader& r = file.Get();
+      for (plUInt32 s = 0; s < result.m_MeshNames.GetCount(); ++s)
+      {
+        plUInt16 m = 0;
+        for (plUInt16 i = 0; i < r.getMeshCount(); ++i)
+          if (plStringView(r.getMeshName(i).data(), static_cast<plUInt32>(r.getMeshName(i).size())) == result.m_MeshNames[s].GetView())
+            m = i;
+
+        const auto& sm = mesh.GetSubMeshes()[s];
+        const plMeshBufferResourceDescriptor& mb = mesh.MeshBufferDesc();
+        for (plUInt16 t = 0; t < r.getBlendShapeTargetCount(m); ++t)
+        {
+          const plUInt32 uiChannel = r.getBlendShapeChannelIndex(m, t);
+          const auto dv = r.getBlendShapeTargetVertexIndices(m, t);
+          const auto dx = r.getBlendShapeTargetDeltaXs(m, t);
+          for (size_t i = 0; i < dv.size(); ++i)
+          {
+            // find the built vertices of this DNA position and compare their stored delta
+            for (plUInt32 tri = sm.m_uiFirstPrimitive; tri < sm.m_uiFirstPrimitive + sm.m_uiPrimitiveCount; ++tri)
+            {
+              for (plUInt32 k = 0; k < 3; ++k)
+              {
+                const plUInt32 v = GetIndex(mb, tri * 3 + k);
+                const plVec3 base = mesh.MeshBufferDesc().GetPosition(v);
+                const plVec3 dnaPos(r.getVertexPositionXs(m)[dv[i]], r.getVertexPositionYs(m)[dv[i]], r.getVertexPositionZs(m)[dv[i]]);
+                if (!base.IsEqual(dnaPos, 1e-6f))
+                  continue;
+                for (plUInt32 d = pDef->m_MorphOffsets[v]; d < pDef->m_MorphOffsets[v + 1]; ++d)
+                {
+                  if (pDef->m_MorphDeltas[d].m_uiChannel == uiChannel)
+                  {
+                    fWorst = plMath::Max(fWorst, plMath::Abs(pDef->m_MorphDeltas[d].m_vPosition.x - dx[i]));
+                    ++uiChecked;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      Check(uiChecked > 0 && fWorst < 1e-6f, "stored morph deltas are the DNA's deltas", fWorst);
+    }
+  }
+
   void TestLifecycle(const plDynamicArray<plUInt8>& dna)
   {
     // Rigs and instances created and destroyed repeatedly leave nothing behind in the RigLogic allocator.
@@ -428,12 +767,16 @@ namespace
 
 int main(int argc, const char** argv)
 {
+  // unbuffered, so a crash still shows the checks that ran
+  std::setvbuf(stdout, nullptr, _IONBF, 0);
+
   plStartup::StartupCoreSystems();
 
   const char* szFace = nullptr;
   const char* szBody = nullptr;
   const char* szReference = nullptr;
   const char* szPoses = nullptr;
+  const char* szBlendShapes = nullptr;
   for (int i = 1; i + 1 < argc; i += 2)
   {
     const plStringView sArg = argv[i];
@@ -445,6 +788,8 @@ int main(int argc, const char** argv)
       szReference = argv[i + 1];
     else if (sArg == "--poses")
       szPoses = argv[i + 1];
+    else if (sArg == "--blendshapes")
+      szBlendShapes = argv[i + 1];
   }
 
   TestMalformed();
@@ -458,6 +803,7 @@ int main(int argc, const char** argv)
     {
       TestTruncated(face);
       TestFace(face, szReference, szPoses);
+      TestMeshBuilder(face);
       TestLifecycle(face);
     }
   }
@@ -472,6 +818,9 @@ int main(int argc, const char** argv)
     if (ReadFile(szBody, body))
       TestBody(body);
   }
+
+  if (szBlendShapes != nullptr)
+    TestBlendShapeMesh(szBlendShapes);
 
   std::printf("%u checks, %u failed\n", s_uiChecks, s_uiFailures);
 

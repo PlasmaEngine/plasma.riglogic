@@ -10,5 +10,8 @@ public class RigLogicPluginModule : ModuleRules
 
         // the evaluator is compiled into this DLL; its headers stay out of the plugin's public headers
         PrivateDependencies.Add("OpenRigLogicModule");
+
+        // tangents for meshes built from DNA files
+        PrivateDependencies.Add("RigLogicMikkModule");
     }
 }
