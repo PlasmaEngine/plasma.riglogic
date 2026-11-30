@@ -12,40 +12,33 @@
 // A set's weight at a point is the sum of its regions' weights times their masks. The wrinkle normal maps replace the
 // skin's normal by that weight, the colour maps its base colour.
 
+// Each group of maps shares its first map's sampler: they are imported alike and sampled at the same UV. One sampler per
+// texture made the head's draw take 28 sampler descriptors, which ran the shader-visible sampler ring (256) out with a
+// few draws in flight, and the device then dropped draws.
 Texture2D AnimatedMask_wm1_01 BIND_GROUP(BG_MATERIAL);
 SamplerState AnimatedMask_wm1_01_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm1_02 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm1_02_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm1_03 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm1_03_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm1_04 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm1_04_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm2_01 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm2_01_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm2_02 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm2_02_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm2_03 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm2_03_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm3_01 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm3_01_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm3_02 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm3_02_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedMask_wm13_01 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedMask_wm13_01_AutoSampler BIND_GROUP(BG_MATERIAL);
+#define MH_MASK_SAMPLER AnimatedMask_wm1_01_AutoSampler
 
 Texture2D AnimatedNormal_wm1 BIND_GROUP(BG_MATERIAL);
 SamplerState AnimatedNormal_wm1_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedNormal_wm2 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedNormal_wm2_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedNormal_wm3 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedNormal_wm3_AutoSampler BIND_GROUP(BG_MATERIAL);
+#define MH_NORMAL_SAMPLER AnimatedNormal_wm1_AutoSampler
 
 Texture2D AnimatedColor_cm1 BIND_GROUP(BG_MATERIAL);
 SamplerState AnimatedColor_cm1_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedColor_cm2 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedColor_cm2_AutoSampler BIND_GROUP(BG_MATERIAL);
 Texture2D AnimatedColor_cm3 BIND_GROUP(BG_MATERIAL);
-SamplerState AnimatedColor_cm3_AutoSampler BIND_GROUP(BG_MATERIAL);
+#define MH_COLOR_SAMPLER AnimatedColor_cm1_AutoSampler
 
 #define MH_WEIGHT(name) GetMaterialData(name)
 
@@ -66,16 +59,16 @@ struct MetaHumanRegionMasks
 MetaHumanRegionMasks SampleRegionMasks(float2 uv)
 {
   MetaHumanRegionMasks m;
-  m.wm1_01 = AnimatedMask_wm1_01.Sample(AnimatedMask_wm1_01_AutoSampler, uv);
-  m.wm1_02 = AnimatedMask_wm1_02.Sample(AnimatedMask_wm1_02_AutoSampler, uv);
-  m.wm1_03 = AnimatedMask_wm1_03.Sample(AnimatedMask_wm1_03_AutoSampler, uv);
-  m.wm1_04 = AnimatedMask_wm1_04.Sample(AnimatedMask_wm1_04_AutoSampler, uv);
-  m.wm2_01 = AnimatedMask_wm2_01.Sample(AnimatedMask_wm2_01_AutoSampler, uv);
-  m.wm2_02 = AnimatedMask_wm2_02.Sample(AnimatedMask_wm2_02_AutoSampler, uv);
-  m.wm2_03 = AnimatedMask_wm2_03.Sample(AnimatedMask_wm2_03_AutoSampler, uv);
-  m.wm3_01 = AnimatedMask_wm3_01.Sample(AnimatedMask_wm3_01_AutoSampler, uv);
-  m.wm3_02 = AnimatedMask_wm3_02.Sample(AnimatedMask_wm3_02_AutoSampler, uv);
-  m.wm13_01 = AnimatedMask_wm13_01.Sample(AnimatedMask_wm13_01_AutoSampler, uv);
+  m.wm1_01 = AnimatedMask_wm1_01.Sample(MH_MASK_SAMPLER, uv);
+  m.wm1_02 = AnimatedMask_wm1_02.Sample(MH_MASK_SAMPLER, uv);
+  m.wm1_03 = AnimatedMask_wm1_03.Sample(MH_MASK_SAMPLER, uv);
+  m.wm1_04 = AnimatedMask_wm1_04.Sample(MH_MASK_SAMPLER, uv);
+  m.wm2_01 = AnimatedMask_wm2_01.Sample(MH_MASK_SAMPLER, uv);
+  m.wm2_02 = AnimatedMask_wm2_02.Sample(MH_MASK_SAMPLER, uv);
+  m.wm2_03 = AnimatedMask_wm2_03.Sample(MH_MASK_SAMPLER, uv);
+  m.wm3_01 = AnimatedMask_wm3_01.Sample(MH_MASK_SAMPLER, uv);
+  m.wm3_02 = AnimatedMask_wm3_02.Sample(MH_MASK_SAMPLER, uv);
+  m.wm13_01 = AnimatedMask_wm13_01.Sample(MH_MASK_SAMPLER, uv);
   return m;
 }
 
@@ -136,9 +129,9 @@ float2 HumanSkinExtensionDetailSlope(float2 uv, float mipBias)
         baseSlope = DecodeNormalTexture(NormalTexture.SampleBias(NormalTexture_AutoSampler, uv, mipBias)).xy * GetMaterialData(NormalStrength);
       }
 
-      slope += w.x * (DecodeNormalTexture(AnimatedNormal_wm1.SampleBias(AnimatedNormal_wm1_AutoSampler, uv, mipBias)).xy - baseSlope);
-      slope += w.y * (DecodeNormalTexture(AnimatedNormal_wm2.SampleBias(AnimatedNormal_wm2_AutoSampler, uv, mipBias)).xy - baseSlope);
-      slope += w.z * (DecodeNormalTexture(AnimatedNormal_wm3.SampleBias(AnimatedNormal_wm3_AutoSampler, uv, mipBias)).xy - baseSlope);
+      slope += w.x * (DecodeNormalTexture(AnimatedNormal_wm1.SampleBias(MH_NORMAL_SAMPLER, uv, mipBias)).xy - baseSlope);
+      slope += w.y * (DecodeNormalTexture(AnimatedNormal_wm2.SampleBias(MH_NORMAL_SAMPLER, uv, mipBias)).xy - baseSlope);
+      slope += w.z * (DecodeNormalTexture(AnimatedNormal_wm3.SampleBias(MH_NORMAL_SAMPLER, uv, mipBias)).xy - baseSlope);
       slope *= GetMaterialData(AnimatedNormalStrength);
     }
   }
@@ -159,9 +152,9 @@ float3 HumanSkinExtensionBaseColor(float3 baseColor, float2 uv)
     if (GetMaterialData(UseAnimatedColors))
     {
       const float3 w = AnimatedColorWeights(m);
-      baseColor = lerp(baseColor, AnimatedColor_cm1.Sample(AnimatedColor_cm1_AutoSampler, uv).rgb, w.x);
-      baseColor = lerp(baseColor, AnimatedColor_cm2.Sample(AnimatedColor_cm2_AutoSampler, uv).rgb, w.y);
-      baseColor = lerp(baseColor, AnimatedColor_cm3.Sample(AnimatedColor_cm3_AutoSampler, uv).rgb, w.z);
+      baseColor = lerp(baseColor, AnimatedColor_cm1.Sample(MH_COLOR_SAMPLER, uv).rgb, w.x);
+      baseColor = lerp(baseColor, AnimatedColor_cm2.Sample(MH_COLOR_SAMPLER, uv).rgb, w.y);
+      baseColor = lerp(baseColor, AnimatedColor_cm3.Sample(MH_COLOR_SAMPLER, uv).rgb, w.z);
     }
 
     [branch]
