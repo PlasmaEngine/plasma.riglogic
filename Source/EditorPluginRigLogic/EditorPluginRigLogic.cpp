@@ -3,6 +3,7 @@
 #include <EditorFramework/Actions/AssetActions.h>
 #include <EditorFramework/Actions/ProjectActions.h>
 #include <EditorPluginRigLogic/Import/DnaModelImporter.h>
+#include <EditorUi/Widgets.h>
 #include <Foundation/Configuration/Plugin.h>
 #include <GuiFoundation/Action/ActionMapManager.h>
 #include <GuiFoundation/Action/CommandHistoryActions.h>
@@ -19,6 +20,21 @@ namespace
   constexpr const char* s_szMenuBar = "RigLogicRigAssetMenuBar";
   constexpr const char* s_szToolBar = "RigLogicRigAssetToolBar";
 
+  /// The package's editor icons ("EditorIcons/TypeIcons/..." for ":/TypeIcons/..."): the plugin binary sits in
+  /// <package>/Bin/<config>, both in the source tree and in an installed copy.
+  plString GetIconFolder()
+  {
+    plStringBuilder sBinary, sCopy;
+    plPlugin::GetPluginPaths("plEditorPluginRigLogic", sBinary, sCopy, 0);
+
+    plStringBuilder sFolder = sBinary.GetFileDirectory();
+    sFolder.PathParentDirectory(2);
+    sFolder.AppendPath("EditorIcons");
+    return sFolder;
+  }
+
+  plString s_sIconFolder;
+
   void RigLogicPropertyMetaState(plPropertyMetaStateEvent& e)
   {
     if (e.m_pObject->GetTypeAccessor().GetType() != plGetStaticRTTI<plRigLogicComponent>())
@@ -32,6 +48,9 @@ namespace
 
   void OnLoadPlugin()
   {
+    s_sIconFolder = GetIconFolder();
+    plEditorUi::AddIconFolder(s_sIconFolder);
+
     // registered in headless processes too: they transform the skeleton and mesh assets made from DNA files
     {
       plModelImporter2::ImporterRegistration importer;
@@ -69,6 +88,9 @@ namespace
 
     plActionMapManager::UnregisterActionMap(s_szMenuBar).IgnoreResult();
     plActionMapManager::UnregisterActionMap(s_szToolBar).IgnoreResult();
+
+    plEditorUi::RemoveIconFolder(s_sIconFolder);
+    s_sIconFolder.Clear();
   }
 } // namespace
 
