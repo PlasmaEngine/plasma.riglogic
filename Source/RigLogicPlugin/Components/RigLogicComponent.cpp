@@ -596,7 +596,7 @@ void plRigLogicComponent::SendOwnPose()
   PL_PROFILE_SCOPE("RigLogic Pose");
 
   const auto restPose = ozzSkeleton.joint_rest_poses();
-  plHybridArray<ozz::math::SoaTransform, 256, plAlignedAllocatorWrapper> local;
+  plHybridArray<ozz::math::SoaTransform, 256> local;
   local.SetCountUninitialized(static_cast<plUInt32>(restPose.size()));
   for (plUInt32 i = 0; i < local.GetCount(); ++i)
     local[i] = restPose[i];
@@ -666,7 +666,7 @@ void plRigLogicComponent::SendOwnPose()
 
   WriteDrivenJoints(local.GetArrayPtr(), bFollowBody);
 
-  plHybridArray<plMat4, 256, plAlignedAllocatorWrapper> model;
+  plHybridArray<plMat4, 256> model;
   model.SetCountUninitialized(uiNumJoints);
   {
     ozz::animation::LocalToModelJob job;

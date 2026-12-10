@@ -2,7 +2,6 @@
 
 #include <Foundation/Logging/Log.h>
 #include <Foundation/Memory/Allocator.h>
-#include <Foundation/Memory/AllocatorWithPolicy.h>
 #include <Foundation/Memory/CommonAllocators.h>
 #include <RigLogicPlugin/Rig/RigLogicDnaFile.h>
 #include <RigLogicPlugin/Rig/RigLogicRig.h>
@@ -12,13 +11,13 @@
 
 namespace
 {
-  /// Routes every allocation of the DNA reader and the evaluator through a tracked "RigLogic" allocator. Aligned,
-  /// because the vectorised evaluators ask for SIMD alignment.
+  /// Routes every allocation of the DNA reader and the evaluator through a tracked "RigLogic" allocator. The default
+  /// heap honours the SIMD alignment the vectorised evaluators ask for.
   class plRigLogicMemoryResource final : public pma::MemoryResource
   {
   public:
     plRigLogicMemoryResource()
-      : m_Allocator("RigLogic", plFoundation::GetAlignedAllocator())
+      : m_Allocator("RigLogic", plFoundation::GetDefaultAllocator())
     {
     }
 
