@@ -13,7 +13,7 @@ struct plMsgAnimationPosePreparing;
 struct plMsgAnimationPoseUpdated;
 class plRigLogicComponent;
 
-class PL_RIGLOGICPLUGIN_DLL plRigLogicComponentManager : public plComponentManager<plRigLogicComponent, plBlockStorageType::FreeList>
+class PL_RIGLOGICPLUGIN_DLL plRigLogicComponentManager : public plComponentManager<plRigLogicComponent>
 {
 public:
   plRigLogicComponentManager(plWorld* pWorld);
