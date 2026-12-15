@@ -6,8 +6,12 @@
 #include <Foundation/Strings/StringBuilder.h>
 #include <Foundation/Time/Stopwatch.h>
 #include <Foundation/IO/MemoryStream.h>
+#include <Core/World/World.h>
 #include <RendererCore/AnimationSystem/EditableSkeleton.h>
 #include <RendererCore/Meshes/MeshResourceDescriptor.h>
+#include <GameEngine/Animation/Facial/FacialAnimationComponent.h>
+#include <RigLogicPlugin/Components/RigLogicComponent.h>
+#include <RigLogicPlugin/Components/RigLogicPerformanceComponent.h>
 #include <RigLogicPlugin/Import/DnaMeshBuilder.h>
 #include <RigLogicPlugin/Rig/RigLogicDnaFile.h>
 #include <RigLogicPlugin/Rig/RigLogicRig.h>
@@ -869,6 +873,232 @@ namespace
     }
     Check(uiFirst == uiLast, "repeated creation builds rigs of the same size", static_cast<double>(uiLast));
   }
+
+  void TestAnimationCurves()
+  {
+    // Animation curves reach the component's controls in one message. Without a rig every curve is kept; the rig
+    // filters them against its controls once it is loaded.
+    plWorldDesc desc("RigLogicCurves");
+    plWorld world(desc);
+    PL_LOCK(world.GetWriteMarker());
+
+    plGameObjectDesc objDesc;
+    objDesc.m_bDynamic = true;
+    plGameObject* pObject = nullptr;
+    world.CreateObject(objDesc, pObject);
+
+    plRigLogicComponent* pRigLogic = nullptr;
+    plRigLogicComponent::CreateComponent(pObject, pRigLogic);
+
+    // messages reach a component once the world has initialized it
+    world.Update();
+    pRigLogic->SetControl("CTRL_expressions.browRaiseL", 0.25f);
+
+    const plHashedString names[] = {plMakeHashedString("CTRL_expressions.jawOpen"), plMakeHashedString("CTRL_expressions.mouthSmileL"), plMakeHashedString("CTRL_expressions.mouthFunnel")};
+    float values[] = {0.75f, 0.5f};
+
+    plMsgSetAnimationCurves msg;
+    msg.m_Names = plMakeArrayPtr(names, 2);
+    msg.m_Values = plMakeArrayPtr(values, 2);
+    pObject->SendMessage(msg);
+
+    Check(plMath::IsEqual(pRigLogic->GetControl("CTRL_expressions.jawOpen"), 0.75f, 1e-6f), "a curve sets the control it is named after", pRigLogic->GetControl("CTRL_expressions.jawOpen"));
+    Check(plMath::IsEqual(pRigLogic->GetControl("CTRL_expressions.mouthSmileL"), 0.5f, 1e-6f), "every curve of the message is applied", pRigLogic->GetControl("CTRL_expressions.mouthSmileL"));
+    Check(plMath::IsEqual(pRigLogic->GetControl("CTRL_expressions.browRaiseL"), 0.25f, 1e-6f), "controls without a curve keep their value", pRigLogic->GetControl("CTRL_expressions.browRaiseL"));
+
+    values[0] = 0.0f;
+    msg.m_Names = plMakeArrayPtr(names, 1);
+    msg.m_Values = plMakeArrayPtr(values, 1);
+    pObject->SendMessage(msg);
+    Check(pRigLogic->GetControl("CTRL_expressions.jawOpen") == 0.0f, "a later message overrides the value", pRigLogic->GetControl("CTRL_expressions.jawOpen"));
+    Check(plMath::IsEqual(pRigLogic->GetControl("CTRL_expressions.mouthSmileL"), 0.5f, 1e-6f), "curves missing from a later message keep their value", pRigLogic->GetControl("CTRL_expressions.mouthSmileL"));
+
+    // a malformed message (more names than values) applies what it can
+    const plHashedString badNames[] = {names[0], names[2]};
+    const float badValues[] = {0.1f};
+
+    plMsgSetAnimationCurves bad;
+    bad.m_Names = plMakeArrayPtr(badNames, 2);
+    bad.m_Values = plMakeArrayPtr(badValues, 1);
+    pObject->SendMessage(bad);
+    Check(plMath::IsEqual(pRigLogic->GetControl("CTRL_expressions.jawOpen"), 0.1f, 1e-6f), "names with values are applied", pRigLogic->GetControl("CTRL_expressions.jawOpen"));
+    Check(pRigLogic->GetControl("CTRL_expressions.mouthFunnel") == 0.0f, "names without values are ignored", pRigLogic->GetControl("CTRL_expressions.mouthFunnel"));
+  }
+
+  /// The channels of the MetaHuman Face Profile (the package's asset document) are raw controls of the face DNA, and
+  /// each one moves the face: its joints, or for a few controls only the wrinkle maps.
+  void TestMetaHumanProfile(const plDynamicArray<plUInt8>& dna)
+  {
+    plStringBuilder sPath = __FILE__;
+    sPath.MakeCleanPath();
+    sPath.PathParentDirectory(3); // Tests/RigLogicTest/RigLogicTest.cpp -> the package
+    sPath.AppendPath("Assets/FaceProfiles/MetaHuman.plFaceProfileAsset");
+
+    std::ifstream file(sPath.GetData());
+    std::stringstream content;
+    content << file.rdbuf();
+    const std::string text = content.str();
+    Check(!text.empty(), "the MetaHuman Face Profile document is read");
+
+    // the channel names are the profile's plFaceProfileChannel names
+    std::vector<std::string> channels;
+    const std::string key = "s %Name{\"CTRL_";
+    for (size_t pos = text.find(key); pos != std::string::npos; pos = text.find(key, pos + 1))
+    {
+      const size_t uiStart = pos + 9;
+      const size_t uiEnd = text.find('"', uiStart);
+      channels.push_back(text.substr(uiStart, uiEnd - uiStart));
+    }
+    Check(channels.size() >= 50, "the profile has the MetaHuman expression channels", static_cast<double>(channels.size()));
+
+    plUniquePtr<plRigLogicRig> pRig;
+    if (plRigLogicRig::Create(dna, pRig).Failed())
+    {
+      Check(false, "the face rig is created for the profile check");
+      return;
+    }
+
+    plRigLogicInstance instance(*pRig);
+    instance.SetLod(0);
+    instance.Evaluate();
+    const std::vector<float> neutralJoints(instance.GetJointOutputs().GetPtr(), instance.GetJointOutputs().GetEndPtr());
+    const std::vector<float> neutralMaps(instance.GetAnimatedMapOutputs().GetPtr(), instance.GetAnimatedMapOutputs().GetEndPtr());
+
+    // some controls are correctives that only act on an open mouth (the lips-together controls seal the lips while the
+    // jaw is open), so a channel that moves nothing from the neutral face is measured again with the jaw half open
+    const plUInt16 uiJaw = pRig->FindRawControl(plTempHashedString("CTRL_expressions.jawOpen"));
+    Check(uiJaw != 0xFFFF, "the face DNA has the jawOpen control");
+
+    std::vector<float> jawJoints;
+    std::vector<float> jawMaps;
+    if (uiJaw != 0xFFFF)
+    {
+      instance.ResetRawControls();
+      instance.SetRawControl(uiJaw, 0.5f);
+      instance.Evaluate();
+      jawJoints.assign(instance.GetJointOutputs().GetPtr(), instance.GetJointOutputs().GetEndPtr());
+      jawMaps.assign(instance.GetAnimatedMapOutputs().GetPtr(), instance.GetAnimatedMapOutputs().GetEndPtr());
+    }
+
+    // the largest change of the joint and animated map outputs against a reference, with the control at 1
+    auto measure = [&](plUInt16 uiControl, bool bJawOpen, const std::vector<float>& refJoints, const std::vector<float>& refMaps, float& out_fJoints, float& out_fMaps)
+    {
+      instance.ResetRawControls();
+      if (bJawOpen)
+        instance.SetRawControl(uiJaw, 0.5f);
+      instance.SetRawControl(uiControl, 1.0f);
+      instance.Evaluate();
+
+      out_fJoints = 0.0f;
+      plArrayPtr<const float> joints = instance.GetJointOutputs();
+      for (plUInt32 i = 0; i < joints.GetCount() && i < refJoints.size(); ++i)
+        out_fJoints = plMath::Max(out_fJoints, plMath::Abs(joints[i] - refJoints[i]));
+
+      out_fMaps = 0.0f;
+      plArrayPtr<const float> maps = instance.GetAnimatedMapOutputs();
+      for (plUInt32 i = 0; i < maps.GetCount() && i < refMaps.size(); ++i)
+        out_fMaps = plMath::Max(out_fMaps, plMath::Abs(maps[i] - refMaps[i]));
+    };
+
+    plUInt32 uiMissing = 0;
+    plUInt32 uiStill = 0;
+    plUInt32 uiMapsOnly = 0;
+    for (const std::string& sChannel : channels)
+    {
+      const plUInt16 uiControl = pRig->FindRawControl(plTempHashedString(plStringView(sChannel.c_str())));
+      if (uiControl == 0xFFFF)
+      {
+        ++uiMissing;
+        std::printf("INFO  not a raw control of the face DNA: %s\n", sChannel.c_str());
+        continue;
+      }
+
+      float fJoints = 0.0f;
+      float fMaps = 0.0f;
+      measure(uiControl, false, neutralJoints, neutralMaps, fJoints, fMaps);
+
+      if (fJoints < 1e-4f && fMaps < 1e-4f && uiJaw != 0xFFFF && uiControl != uiJaw)
+      {
+        measure(uiControl, true, jawJoints, jawMaps, fJoints, fMaps);
+        if (fJoints >= 1e-4f || fMaps >= 1e-4f)
+          std::printf("INFO  moves the face with the jaw open: %s\n", sChannel.c_str());
+      }
+
+      if (fJoints < 1e-4f && fMaps < 1e-4f)
+      {
+        ++uiStill;
+        std::printf("INFO  moves nothing: %s\n", sChannel.c_str());
+      }
+      else if (fJoints < 1e-4f)
+      {
+        ++uiMapsOnly;
+        std::printf("INFO  moves only wrinkle maps: %s\n", sChannel.c_str());
+      }
+    }
+
+    Check(uiMissing == 0, "every profile channel is a raw control of the face DNA", uiMissing);
+    Check(uiStill == 0, "every profile channel moves the face", uiStill);
+    Check(uiMapsOnly * 10 <= channels.size(), "nearly every profile channel moves joints", uiMapsOnly);
+  }
+
+  /// A Performance component under a Facial Animation component warns once that the two drive the same controls.
+  void TestPerformanceWarning()
+  {
+    class WarningCounter : public plLogInterface
+    {
+    public:
+      plUInt32 m_uiWarnings = 0;
+
+      virtual void HandleLogMessage(const plLoggingEventData& le) override
+      {
+        if (le.m_EventType == plLogMsgType::WarningMsg && le.m_sText.FindSubString("RigLogic Performance component") != nullptr)
+          ++m_uiWarnings;
+      }
+    };
+
+    for (const bool bFace : {false, true})
+    {
+      WarningCounter log;
+      plLogSystemScope scope(&log);
+
+      plWorldDesc desc("RigLogicPerformanceWarning");
+      plWorld world(desc);
+      PL_LOCK(world.GetWriteMarker());
+      world.SetWorldSimulationEnabled(true);
+
+      plGameObjectDesc characterDesc;
+      characterDesc.m_sName.Assign("Character");
+      characterDesc.m_bDynamic = true;
+      plGameObject* pCharacter = nullptr;
+      const plGameObjectHandle hCharacter = world.CreateObject(characterDesc, pCharacter);
+
+      if (bFace)
+      {
+        plFacialAnimationComponent* pFace = nullptr;
+        plFacialAnimationComponent::CreateComponent(pCharacter, pFace);
+      }
+
+      plGameObjectDesc headDesc;
+      headDesc.m_sName.Assign("Head");
+      headDesc.m_hParent = hCharacter;
+      headDesc.m_bDynamic = true;
+      plGameObject* pHead = nullptr;
+      world.CreateObject(headDesc, pHead);
+
+      plRigLogicComponent* pRigLogic = nullptr;
+      plRigLogicComponent::CreateComponent(pHead, pRigLogic);
+      plRigLogicPerformanceComponent* pPerformance = nullptr;
+      plRigLogicPerformanceComponent::CreateComponent(pHead, pPerformance);
+
+      world.Update();
+      world.Update();
+
+      if (bFace)
+        Check(log.m_uiWarnings == 1, "a Performance component under a face warns once", log.m_uiWarnings);
+      else
+        Check(log.m_uiWarnings == 0, "a Performance component without a face does not warn", log.m_uiWarnings);
+    }
+  }
 } // namespace
 
 int main(int argc, const char** argv)
@@ -907,6 +1137,8 @@ int main(int argc, const char** argv)
   }
 
   TestMalformed();
+  TestAnimationCurves();
+  TestPerformanceWarning();
 
   if (szFace != nullptr)
   {
@@ -919,6 +1151,7 @@ int main(int argc, const char** argv)
       TestFace(face, szReference, szPoses);
       TestMeshBuilder(face);
       TestLifecycle(face);
+      TestMetaHumanProfile(face);
     }
   }
   else

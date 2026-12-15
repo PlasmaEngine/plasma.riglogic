@@ -106,6 +106,10 @@ public:
 
   void OnMsgSetFloatParameter(plMsgSetFloatParameter& ref_msg); // [ msg handler ]
 
+  /// \brief Animation curves (e.g. from a clip played on the object) set the controls of the active control set that
+  /// they are named after, all in one go. Curves the rig has no control for are ignored.
+  void OnMsgSetAnimationCurves(plMsgSetAnimationCurves& ref_msg); // [ msg handler ]
+
   /// The rig instance, valid while the component is active and its rig loaded.
   const plRigLogicInstance* GetInstance() const { return m_pInstance.Borrow(); }
 
