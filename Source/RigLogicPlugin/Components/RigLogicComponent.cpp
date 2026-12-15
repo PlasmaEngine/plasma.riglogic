@@ -133,8 +133,11 @@ void plRigLogicComponentManager::Initialize()
   }
 
   {
+    // after the animation controllers (PostAsync, priority 0) and the faces (plFacialAnimationComponent, -10) have
+    // set this frame's controls
     auto desc = PL_CREATE_MODULE_UPDATE_FUNCTION_DESC(plRigLogicComponentManager::Apply, this);
     desc.m_Phase = plWorldUpdatePhase::PostAsync;
+    desc.m_fPriority = -20.0f;
     desc.m_bOnlyUpdateWhenSimulating = false;
     RegisterUpdateFunction(desc);
   }
