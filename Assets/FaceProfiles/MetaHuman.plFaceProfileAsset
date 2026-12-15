@@ -1,0 +1,2425 @@
+HeaderV2
+{
+o
+{
+	Uuid %id{u4{6853933868094717955,1193362504349122563}}
+	s %t{"plAssetDocumentInfo"}
+	u3 %v{2}
+	s %n{"Header"}
+	p
+	{
+		s %AssetType{"Face Profile"}
+		VarArray %Dependencies{}
+		Uuid %DocumentID{u4{6853933868094717955,1193362504349122563}}
+		u4 %Hash{637490275888493070}
+		VarArray %MetaInfo{}
+		VarArray %Outputs{}
+		VarArray %PackageDeps{}
+		VarArray %References{}
+		s %Tags{""}
+	}
+}
+}
+Objects
+{
+o
+{
+	Uuid %id{u4{1799016518331524668,14565566547222114755}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.jawOpen"}
+		s %Region{"plFacialRegion::Jaw"}
+	}
+}
+o
+{
+	Uuid %id{u4{8122558434292486814,7445872264896653891}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.jawChinRaiseDL"}
+		s %Region{"plFacialRegion::Jaw"}
+	}
+}
+o
+{
+	Uuid %id{u4{431961192661515928,13401793257700086628}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.jawChinRaiseDR"}
+		s %Region{"plFacialRegion::Jaw"}
+	}
+}
+o
+{
+	Uuid %id{u4{309429462625956017,2083429047251094020}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsPurseUL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{16952662248053774887,6860990759854323803}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsPurseUR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{8053892436416439731,7501273057004160261}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsPurseDL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{5876307529206137612,10137874465562568485}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsPurseDR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{14853755855396007085,17184208572950195665}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthFunnelUL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{14831936955917770060,7161773002610729933}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthFunnelUR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{4622622009322988942,18271841625831077128}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthFunnelDL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{8193510163142095721,15398172407018232713}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthFunnelDR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{9842455769597772866,17630251426541887601}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsTogetherUL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{16850638553258154789,16337629409144542273}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsTogetherUR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{7862872562588510385,898311594168792011}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsTogetherDL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{2344142729697549365,1681869458077500318}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLipsTogetherDR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{9387876279061974214,11432603487079319093}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthPressUL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{9629514919353890689,7422109978531292987}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthPressUR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{7066058441209870805,4581971016174700029}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthPressDL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{11440179155351003711,10878335726626663814}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthPressDR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{2552013215966217996,3567653523457508657}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthStretchL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{7060183374450520377,1725965094878483993}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthStretchR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{7242661018031665107,15982461568022058760}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthCornerPullL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{6376996122127004439,577251577373079451}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthCornerPullR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{14463485432775762344,9193258487122367849}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthCornerDepressL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{9118004943467348580,5831334917653239609}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthCornerDepressR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{6075874312020928647,16132990591420822444}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthUpperLipRaiseL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{4716985649814661543,16237877749530020774}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthUpperLipRaiseR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{11860475497412692370,2484483192374430128}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLowerLipDepressL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{5044580791314244230,13958177314314368578}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLowerLipDepressR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{17987013175499600527,16025251458685700558}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLowerLipRollInL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{14272093029822450900,13358496682313167065}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthLowerLipRollInR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{6325926116058134902,12671966306261176459}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthUpperLipRollInL"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{12653861279330128208,3266680002175309726}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.mouthUpperLipRollInR"}
+		s %Region{"plFacialRegion::Mouth"}
+	}
+}
+o
+{
+	Uuid %id{u4{2242041727497030562,12727853402039258538}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.tongueOut"}
+		s %Region{"plFacialRegion::Tongue"}
+	}
+}
+o
+{
+	Uuid %id{u4{7029976401358599493,6350949945005975207}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.tongueUp"}
+		s %Region{"plFacialRegion::Tongue"}
+	}
+}
+o
+{
+	Uuid %id{u4{12968820553310171140,3737295390441768479}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browDownL"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{3429360210884149696,14395373814155044666}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browDownR"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{3676594763013427378,4013524034422780352}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browRaiseInL"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{10416650648965889872,15177379475138604949}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browRaiseInR"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{1635536652241468439,15623713223404848262}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browRaiseOuterL"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{971011578311732345,269502239646174556}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.browRaiseOuterR"}
+		s %Region{"plFacialRegion::Brows"}
+	}
+}
+o
+{
+	Uuid %id{u4{9126709338250760115,1526477046702650459}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeBlinkL"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{8137398699401431062,6927551655679489799}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeBlinkR"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{13145354853304805914,2859929534024358310}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeWidenL"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{16578324379872683225,6126942446574483124}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeWidenR"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{10680996858652154767,5784554987171115340}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeSquintInnerL"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{1229548967644671817,10665983390018979911}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeSquintInnerR"}
+		s %Region{"plFacialRegion::Eyes"}
+	}
+}
+o
+{
+	Uuid %id{u4{14251809741916798171,8320075065885803910}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeCheekRaiseL"}
+		s %Region{"plFacialRegion::Cheeks"}
+	}
+}
+o
+{
+	Uuid %id{u4{9837119194954027850,1404701767149525468}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.eyeCheekRaiseR"}
+		s %Region{"plFacialRegion::Cheeks"}
+	}
+}
+o
+{
+	Uuid %id{u4{7628130074433193455,8670949388221817922}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.noseWrinkleL"}
+		s %Region{"plFacialRegion::Nose"}
+	}
+}
+o
+{
+	Uuid %id{u4{15378823877692533803,7070792014521260652}}
+	s %t{"plFaceProfileChannel"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"CTRL_expressions.noseWrinkleR"}
+		s %Region{"plFacialRegion::Nose"}
+	}
+}
+o
+{
+	Uuid %id{u4{11062050660152897211,9874281549964425190}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsTogetherUL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{1161824088408259063,7281763683401490913}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsTogetherUR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{1223471301058168111,4598380328251376878}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsTogetherDL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{7728804545012427025,17594717379741473557}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsTogetherDR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{8918891238988598118,288399211133277506}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressUL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{8737410226987658600,14645197000726548789}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressUR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{4461074287079264221,17019955966051335866}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressDL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{16476238094686469947,16141084830832240205}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressDR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{14699621986249753189,13595619354201971738}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::PP"}
+		VarArray %Values
+		{
+			Uuid{u4{11062050660152897211,9874281549964425190}}
+			Uuid{u4{1161824088408259063,7281763683401490913}}
+			Uuid{u4{1223471301058168111,4598380328251376878}}
+			Uuid{u4{7728804545012427025,17594717379741473557}}
+			Uuid{u4{8918891238988598118,288399211133277506}}
+			Uuid{u4{8737410226987658600,14645197000726548789}}
+			Uuid{u4{4461074287079264221,17019955966051335866}}
+			Uuid{u4{16476238094686469947,16141084830832240205}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{2556855151505965561,10287071341648482722}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLowerLipRollInL"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{6242987292311520435,6124115271483004119}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLowerLipRollInR"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{1327803984461800426,12933506485034820553}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthUpperLipRaiseL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{8882863562603558124,7058844971143287330}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthUpperLipRaiseR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{10964428031682513808,6437985419345190864}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x0AD7A33D}
+	}
+}
+o
+{
+	Uuid %id{u4{6564548851316407518,1768683116748905702}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::FF"}
+		VarArray %Values
+		{
+			Uuid{u4{2556855151505965561,10287071341648482722}}
+			Uuid{u4{6242987292311520435,6124115271483004119}}
+			Uuid{u4{1327803984461800426,12933506485034820553}}
+			Uuid{u4{8882863562603558124,7058844971143287330}}
+			Uuid{u4{10964428031682513808,6437985419345190864}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{1272895482386468910,5333929989613099244}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{6488039648895965621,3649617018117438994}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.tongueOut"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{8436530337153462973,13280835651783550301}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::TH"}
+		VarArray %Values
+		{
+			Uuid{u4{1272895482386468910,5333929989613099244}}
+			Uuid{u4{6488039648895965621,3649617018117438994}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{16700311803333056009,10624481681275507615}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{14592274083340831,222788059113844463}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.tongueUp"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{10336275629527066434,10790114128042554894}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{17415966901116302769,17112378341480353700}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{7873007850760413285,3419382887397135896}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::DD"}
+		VarArray %Values
+		{
+			Uuid{u4{16700311803333056009,10624481681275507615}}
+			Uuid{u4{14592274083340831,222788059113844463}}
+			Uuid{u4{10336275629527066434,10790114128042554894}}
+			Uuid{u4{17415966901116302769,17112378341480353700}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{17153458422565052673,3067084148708123767}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x0000803E}
+	}
+}
+o
+{
+	Uuid %id{u4{7577396186234927400,16567163419940288547}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{7086869091284941808,5116554688822545029}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{8033702692571982126,18285480758194453255}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::KK"}
+		VarArray %Values
+		{
+			Uuid{u4{17153458422565052673,3067084148708123767}}
+			Uuid{u4{7577396186234927400,16567163419940288547}}
+			Uuid{u4{7086869091284941808,5116554688822545029}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{6422596662513029039,2997777916562521240}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUL"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{14987893049078972928,7660090777713040264}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUR"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{3124074272692851863,18087946305014689274}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDL"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{13871606600678705939,551666394423034001}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDR"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{3732914687221187019,8497850650929118631}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{11268214898332056571,8093691776690293396}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::CH"}
+		VarArray %Values
+		{
+			Uuid{u4{6422596662513029039,2997777916562521240}}
+			Uuid{u4{14987893049078972928,7660090777713040264}}
+			Uuid{u4{3124074272692851863,18087946305014689274}}
+			Uuid{u4{13871606600678705939,551666394423034001}}
+			Uuid{u4{3732914687221187019,8497850650929118631}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{3924092190112124407,15382190980965710602}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0xCDCC4C3D}
+	}
+}
+o
+{
+	Uuid %id{u4{2576233579907625281,3587664358439306196}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{11616616926543621413,9401589636832645088}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{14181708453219488741,16536042988291263265}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullL"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{15679821380895727186,16164936496088214769}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullR"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{3813093642532434179,944677022681916899}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::SS"}
+		VarArray %Values
+		{
+			Uuid{u4{3924092190112124407,15382190980965710602}}
+			Uuid{u4{2576233579907625281,3587664358439306196}}
+			Uuid{u4{11616616926543621413,9401589636832645088}}
+			Uuid{u4{14181708453219488741,16536042988291263265}}
+			Uuid{u4{15679821380895727186,16164936496088214769}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{6213635129075935480,2089163681582563190}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{16795685424359485707,3759292558509250622}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.tongueUp"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{10839750575796630514,6336157635547451128}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::NN"}
+		VarArray %Values
+		{
+			Uuid{u4{6213635129075935480,2089163681582563190}}
+			Uuid{u4{16795685424359485707,3759292558509250622}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{17166820474601865532,11079630949722204655}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{2507095638003542407,12510384423079055490}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{7917380867336636993,17737183858446188354}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{13019681567676243503,2738776311541794172}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{11598454606321807516,18106024400091265525}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseUL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{14401436905071494825,145374292767825411}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseUR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{9119413540083525434,3170648255725615126}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseDL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{4330532350387980172,16605199250984082646}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseDR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{3725252283071841828,16848003258582422832}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{1693643950980160490,7467254186839746610}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::RR"}
+		VarArray %Values
+		{
+			Uuid{u4{17166820474601865532,11079630949722204655}}
+			Uuid{u4{2507095638003542407,12510384423079055490}}
+			Uuid{u4{7917380867336636993,17737183858446188354}}
+			Uuid{u4{13019681567676243503,2738776311541794172}}
+			Uuid{u4{11598454606321807516,18106024400091265525}}
+			Uuid{u4{14401436905071494825,145374292767825411}}
+			Uuid{u4{9119413540083525434,3170648255725615126}}
+			Uuid{u4{4330532350387980172,16605199250984082646}}
+			Uuid{u4{3725252283071841828,16848003258582422832}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{12178121298297391515,4090469049063974014}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{11400435904340188381,13231848380062945670}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLowerLipDepressL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{12688400750908790407,10530329256760608698}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLowerLipDepressR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{7942667210524960207,10976280163030730756}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::AA"}
+		VarArray %Values
+		{
+			Uuid{u4{12178121298297391515,4090469049063974014}}
+			Uuid{u4{11400435904340188381,13231848380062945670}}
+			Uuid{u4{12688400750908790407,10530329256760608698}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{11301296306530926483,14189815007537374639}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{17635389443283267047,17744245919626547274}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{3346636089159719835,8390366124199605700}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{220655380991922568,10018150652946513776}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullL"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{4510236117643425745,6666846030215919960}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullR"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{1683571836780582151,17696585815639689453}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::E"}
+		VarArray %Values
+		{
+			Uuid{u4{11301296306530926483,14189815007537374639}}
+			Uuid{u4{17635389443283267047,17744245919626547274}}
+			Uuid{u4{3346636089159719835,8390366124199605700}}
+			Uuid{u4{220655380991922568,10018150652946513776}}
+			Uuid{u4{4510236117643425745,6666846030215919960}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{16477916900325928598,11433629344174758150}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0xCDCC4C3E}
+	}
+}
+o
+{
+	Uuid %id{u4{13748660930907414349,6654573405024403558}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{10336443297858950121,7367913447165266102}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{17636934527839198780,17954420516876819163}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::IH"}
+		VarArray %Values
+		{
+			Uuid{u4{16477916900325928598,11433629344174758150}}
+			Uuid{u4{13748660930907414349,6654573405024403558}}
+			Uuid{u4{10336443297858950121,7367913447165266102}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{2901985840446899360,5144142667716806365}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{6401037522144785733,17994258638951038400}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUL"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{5681700800125541821,3677718943328337699}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelUR"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{6949287154768585439,10762454256177073538}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDL"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{9384144543816050900,9296606797638507527}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthFunnelDR"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{60036049914127093,12905837060408244327}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::OH"}
+		VarArray %Values
+		{
+			Uuid{u4{2901985840446899360,5144142667716806365}}
+			Uuid{u4{6401037522144785733,17994258638951038400}}
+			Uuid{u4{5681700800125541821,3677718943328337699}}
+			Uuid{u4{6949287154768585439,10762454256177073538}}
+			Uuid{u4{9384144543816050900,9296606797638507527}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{10868225283784202950,14829455147158857773}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseUL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{15696865500939033085,6350016882533422564}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseUR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{904428060394095623,8636572115651490994}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseDL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{14885129862405927478,4112459183169325272}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthLipsPurseDR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{9143697163377076311,12826822331273939638}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99193E}
+	}
+}
+o
+{
+	Uuid %id{u4{15666628463384845135,9350520212921679352}}
+	s %t{"plFaceProfileVisemePose"}
+	u3 %v{1}
+	p
+	{
+		s %Viseme{"plViseme::OU"}
+		VarArray %Values
+		{
+			Uuid{u4{10868225283784202950,14829455147158857773}}
+			Uuid{u4{15696865500939033085,6350016882533422564}}
+			Uuid{u4{904428060394095623,8636572115651490994}}
+			Uuid{u4{14885129862405927478,4112459183169325272}}
+			Uuid{u4{9143697163377076311,12826822331273939638}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{17264463929033983617,9984897403774422130}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{839157289437360241,17549270398362873285}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerPullR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{14672546138864142119,13913201323269039791}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeCheekRaiseL"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{6567763462787548821,13577437535439239856}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeCheekRaiseR"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{1997771552447020400,4539108524381345794}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Smile"}
+		VarArray %Values
+		{
+			Uuid{u4{17264463929033983617,9984897403774422130}}
+			Uuid{u4{839157289437360241,17549270398362873285}}
+			Uuid{u4{14672546138864142119,13913201323269039791}}
+			Uuid{u4{6567763462787548821,13577437535439239856}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{686775743617176391,9375134422484106394}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerDepressL"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{760324506397866963,13332006142828459650}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerDepressR"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{6863320214877532706,1929375589699454612}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownL"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{5597326044359520845,18201865572224429092}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownR"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{2282949084794818237,5622017011864003423}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Frown"}
+		VarArray %Values
+		{
+			Uuid{u4{686775743617176391,9375134422484106394}}
+			Uuid{u4{760324506397866963,13332006142828459650}}
+			Uuid{u4{6863320214877532706,1929375589699454612}}
+			Uuid{u4{5597326044359520845,18201865572224429092}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{14938214484850372088,3118345928580330651}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{3843706984920241404,7893427801338518809}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{4222464470389486792,9131124723175575267}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseOuterL"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{2924330638843075203,3379780565229464962}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseOuterR"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{1500184538817670395,214674358841191769}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeWidenL"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{5594020653841704589,9150284188108111322}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeWidenR"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{3155872377583939768,8297238683060319021}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.jawOpen"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{14994247385961449380,8897092255999999087}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Surprise"}
+		VarArray %Values
+		{
+			Uuid{u4{14938214484850372088,3118345928580330651}}
+			Uuid{u4{3843706984920241404,7893427801338518809}}
+			Uuid{u4{4222464470389486792,9131124723175575267}}
+			Uuid{u4{2924330638843075203,3379780565229464962}}
+			Uuid{u4{1500184538817670395,214674358841191769}}
+			Uuid{u4{5594020653841704589,9150284188108111322}}
+			Uuid{u4{3155872377583939768,8297238683060319021}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{14268721470348860140,2813068374941147439}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{12645922288960216839,10950442522370754604}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{3569899712556131232,2067970392634552446}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.noseWrinkleL"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{6974821526323408745,13516133013796791318}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.noseWrinkleR"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{1399340285460129063,1170641397859177530}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressUL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{8208246497825542181,535284547327499662}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressUR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{11509853936032490243,16707519745533735205}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressDL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{9697266942534280078,352956492667850896}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthPressDR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{3755089139584930332,17195883502086675489}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeSquintInnerL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{7147256666467956696,13804852039014969886}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeSquintInnerR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{6657034329453900583,7639608888071406696}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Anger"}
+		VarArray %Values
+		{
+			Uuid{u4{14268721470348860140,2813068374941147439}}
+			Uuid{u4{12645922288960216839,10950442522370754604}}
+			Uuid{u4{3569899712556131232,2067970392634552446}}
+			Uuid{u4{6974821526323408745,13516133013796791318}}
+			Uuid{u4{1399340285460129063,1170641397859177530}}
+			Uuid{u4{8208246497825542181,535284547327499662}}
+			Uuid{u4{11509853936032490243,16707519745533735205}}
+			Uuid{u4{9697266942534280078,352956492667850896}}
+			Uuid{u4{3755089139584930332,17195883502086675489}}
+			Uuid{u4{7147256666467956696,13804852039014969886}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{4643747550010080044,10449607476444262117}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInL"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{7103842168500521427,5674514139399638346}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInR"}
+		f %Value{0x9A99193F}
+	}
+}
+o
+{
+	Uuid %id{u4{1129417790889155631,4867107156754463851}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerDepressL"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{6383421467662852142,1065576020164009875}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthCornerDepressR"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{8963058903424447772,9753047404332492289}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Sad"}
+		VarArray %Values
+		{
+			Uuid{u4{4643747550010080044,10449607476444262117}}
+			Uuid{u4{7103842168500521427,5674514139399638346}}
+			Uuid{u4{1129417790889155631,4867107156754463851}}
+			Uuid{u4{6383421467662852142,1065576020164009875}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{5160852186121118622,13398324723879519}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.noseWrinkleL"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{2723440934691594779,3558403385594323123}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.noseWrinkleR"}
+		f %Value{0xCDCC4C3F}
+	}
+}
+o
+{
+	Uuid %id{u4{12618735531850187420,7928590610164958863}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthUpperLipRaiseL"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{12825375935481707629,12811290315019826492}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthUpperLipRaiseR"}
+		f %Value{0x0000003F}
+	}
+}
+o
+{
+	Uuid %id{u4{1382439018612253520,12601621533167564827}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownL"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{9796774232145061726,5812038907466447793}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browDownR"}
+		f %Value{0x9A99993E}
+	}
+}
+o
+{
+	Uuid %id{u4{11419894472232523159,15149585856648429129}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Disgust"}
+		VarArray %Values
+		{
+			Uuid{u4{5160852186121118622,13398324723879519}}
+			Uuid{u4{2723440934691594779,3558403385594323123}}
+			Uuid{u4{12618735531850187420,7928590610164958863}}
+			Uuid{u4{12825375935481707629,12811290315019826492}}
+			Uuid{u4{1382439018612253520,12601621533167564827}}
+			Uuid{u4{9796774232145061726,5812038907466447793}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{3934750552058350225,16631535887460083943}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInL"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{2638065653578352653,6524766537228427803}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.browRaiseInR"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{15758153434410809838,4303746985849412346}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeWidenL"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{15460529430206609690,3103864188361873940}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeWidenR"}
+		f %Value{0x3333333F}
+	}
+}
+o
+{
+	Uuid %id{u4{8034134918221038493,10925643378728774450}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchL"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{1108129464806243627,310889318978328580}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.mouthStretchR"}
+		f %Value{0xCDCCCC3E}
+	}
+}
+o
+{
+	Uuid %id{u4{7726413640680891009,9873472264768026719}}
+	s %t{"plFaceProfileExpression"}
+	u3 %v{1}
+	p
+	{
+		s %Name{"Fear"}
+		VarArray %Values
+		{
+			Uuid{u4{3934750552058350225,16631535887460083943}}
+			Uuid{u4{2638065653578352653,6524766537228427803}}
+			Uuid{u4{15758153434410809838,4303746985849412346}}
+			Uuid{u4{15460529430206609690,3103864188361873940}}
+			Uuid{u4{8034134918221038493,10925643378728774450}}
+			Uuid{u4{1108129464806243627,310889318978328580}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{9415816608306347617,3656372153503304698}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeBlinkL"}
+		f %Value{0x0000803F}
+	}
+}
+o
+{
+	Uuid %id{u4{5585927462664482604,8302489873918000258}}
+	s %t{"plFaceProfileChannelValue"}
+	u3 %v{1}
+	p
+	{
+		s %Channel{"CTRL_expressions.eyeBlinkR"}
+		f %Value{0x0000803F}
+	}
+}
+o
+{
+	Uuid %id{u4{11676904867731905264,4230841424469507784}}
+	s %t{"plFaceProfileAssetProperties"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Blink
+		{
+			Uuid{u4{9415816608306347617,3656372153503304698}}
+			Uuid{u4{5585927462664482604,8302489873918000258}}
+		}
+		VarArray %Channels
+		{
+			Uuid{u4{1799016518331524668,14565566547222114755}}
+			Uuid{u4{8122558434292486814,7445872264896653891}}
+			Uuid{u4{431961192661515928,13401793257700086628}}
+			Uuid{u4{309429462625956017,2083429047251094020}}
+			Uuid{u4{16952662248053774887,6860990759854323803}}
+			Uuid{u4{8053892436416439731,7501273057004160261}}
+			Uuid{u4{5876307529206137612,10137874465562568485}}
+			Uuid{u4{14853755855396007085,17184208572950195665}}
+			Uuid{u4{14831936955917770060,7161773002610729933}}
+			Uuid{u4{4622622009322988942,18271841625831077128}}
+			Uuid{u4{8193510163142095721,15398172407018232713}}
+			Uuid{u4{9842455769597772866,17630251426541887601}}
+			Uuid{u4{16850638553258154789,16337629409144542273}}
+			Uuid{u4{7862872562588510385,898311594168792011}}
+			Uuid{u4{2344142729697549365,1681869458077500318}}
+			Uuid{u4{9387876279061974214,11432603487079319093}}
+			Uuid{u4{9629514919353890689,7422109978531292987}}
+			Uuid{u4{7066058441209870805,4581971016174700029}}
+			Uuid{u4{11440179155351003711,10878335726626663814}}
+			Uuid{u4{2552013215966217996,3567653523457508657}}
+			Uuid{u4{7060183374450520377,1725965094878483993}}
+			Uuid{u4{7242661018031665107,15982461568022058760}}
+			Uuid{u4{6376996122127004439,577251577373079451}}
+			Uuid{u4{14463485432775762344,9193258487122367849}}
+			Uuid{u4{9118004943467348580,5831334917653239609}}
+			Uuid{u4{6075874312020928647,16132990591420822444}}
+			Uuid{u4{4716985649814661543,16237877749530020774}}
+			Uuid{u4{11860475497412692370,2484483192374430128}}
+			Uuid{u4{5044580791314244230,13958177314314368578}}
+			Uuid{u4{17987013175499600527,16025251458685700558}}
+			Uuid{u4{14272093029822450900,13358496682313167065}}
+			Uuid{u4{6325926116058134902,12671966306261176459}}
+			Uuid{u4{12653861279330128208,3266680002175309726}}
+			Uuid{u4{2242041727497030562,12727853402039258538}}
+			Uuid{u4{7029976401358599493,6350949945005975207}}
+			Uuid{u4{12968820553310171140,3737295390441768479}}
+			Uuid{u4{3429360210884149696,14395373814155044666}}
+			Uuid{u4{3676594763013427378,4013524034422780352}}
+			Uuid{u4{10416650648965889872,15177379475138604949}}
+			Uuid{u4{1635536652241468439,15623713223404848262}}
+			Uuid{u4{971011578311732345,269502239646174556}}
+			Uuid{u4{9126709338250760115,1526477046702650459}}
+			Uuid{u4{8137398699401431062,6927551655679489799}}
+			Uuid{u4{13145354853304805914,2859929534024358310}}
+			Uuid{u4{16578324379872683225,6126942446574483124}}
+			Uuid{u4{10680996858652154767,5784554987171115340}}
+			Uuid{u4{1229548967644671817,10665983390018979911}}
+			Uuid{u4{14251809741916798171,8320075065885803910}}
+			Uuid{u4{9837119194954027850,1404701767149525468}}
+			Uuid{u4{7628130074433193455,8670949388221817922}}
+			Uuid{u4{15378823877692533803,7070792014521260652}}
+		}
+		VarArray %Expressions
+		{
+			Uuid{u4{1997771552447020400,4539108524381345794}}
+			Uuid{u4{2282949084794818237,5622017011864003423}}
+			Uuid{u4{14994247385961449380,8897092255999999087}}
+			Uuid{u4{6657034329453900583,7639608888071406696}}
+			Uuid{u4{8963058903424447772,9753047404332492289}}
+			Uuid{u4{11419894472232523159,15149585856648429129}}
+			Uuid{u4{7726413640680891009,9873472264768026719}}
+		}
+		s %JawChannel{"CTRL_expressions.jawOpen"}
+		f %JawEnergyScale{0x3333B33E}
+		VarArray %Visemes
+		{
+			Uuid{u4{14699621986249753189,13595619354201971738}}
+			Uuid{u4{6564548851316407518,1768683116748905702}}
+			Uuid{u4{8436530337153462973,13280835651783550301}}
+			Uuid{u4{7873007850760413285,3419382887397135896}}
+			Uuid{u4{8033702692571982126,18285480758194453255}}
+			Uuid{u4{11268214898332056571,8093691776690293396}}
+			Uuid{u4{3813093642532434179,944677022681916899}}
+			Uuid{u4{10839750575796630514,6336157635547451128}}
+			Uuid{u4{1693643950980160490,7467254186839746610}}
+			Uuid{u4{7942667210524960207,10976280163030730756}}
+			Uuid{u4{1683571836780582151,17696585815639689453}}
+			Uuid{u4{17636934527839198780,17954420516876819163}}
+			Uuid{u4{60036049914127093,12905837060408244327}}
+			Uuid{u4{15666628463384845135,9350520212921679352}}
+		}
+	}
+}
+o
+{
+	Uuid %id{u4{1982383758478037959,1900510211084088125}}
+	s %t{"plDocumentRoot"}
+	u3 %v{1}
+	s %n{"ObjectTree"}
+	p
+	{
+		VarArray %Children
+		{
+			Uuid{u4{11676904867731905264,4230841424469507784}}
+		}
+	}
+}
+}
+Types
+{
+o
+{
+	Uuid %id{u4{2669314096144377556,10767304856386117239}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{"plReflectedClass"}
+		s %PluginName{"plEditorPluginAssets"}
+		VarArray %Properties{}
+		s %TypeName{"plFaceProfileAssetProperties"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{12563680530911554036,14100649006753918226}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"plEditorPluginAssets"}
+		VarArray %Properties{}
+		s %TypeName{"plFaceProfileChannel"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{18141307097252037189,11308378924860583635}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"plEditorPluginAssets"}
+		VarArray %Properties{}
+		s %TypeName{"plFaceProfileChannelValue"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{14438321254674443096,11530429373724348678}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"plEditorPluginAssets"}
+		VarArray %Properties{}
+		s %TypeName{"plFaceProfileVisemePose"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{6513939720681889773,13894521703958473456}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"plEditorPluginAssets"}
+		VarArray %Properties{}
+		s %TypeName{"plFaceProfileExpression"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{4454503389696445267,15253355779155820264}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::IsEnum|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{"plEnumBase"}
+		s %PluginName{"Static"}
+		VarArray %Properties{}
+		s %TypeName{"plFacialRegion"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{16003621886732919009,13843200777779914102}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::IsEnum|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{"plEnumBase"}
+		s %PluginName{"Static"}
+		VarArray %Properties{}
+		s %TypeName{"plViseme"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{16461040352193226729,14248530777827364630}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{"plReflectedClass"}
+		s %PluginName{"Static"}
+		VarArray %Properties{}
+		s %TypeName{"plDocumentRoot"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{15787318342092458112,3784810799418173455}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"Static"}
+		VarArray %Properties{}
+		s %TypeName{"plReflectedClass"}
+		u3 %TypeVersion{1}
+	}
+}
+o
+{
+	Uuid %id{u4{2333122460644398585,11913601371780730516}}
+	s %t{"plReflectedTypeDescriptor"}
+	u3 %v{1}
+	p
+	{
+		VarArray %Attributes{}
+		s %Flags{"plTypeFlags::Class|plTypeFlags::Minimal"}
+		VarArray %Functions{}
+		s %ParentTypeName{""}
+		s %PluginName{"Static"}
+		VarArray %Properties{}
+		s %TypeName{"plEnumBase"}
+		u3 %TypeVersion{1}
+	}
+}
+}

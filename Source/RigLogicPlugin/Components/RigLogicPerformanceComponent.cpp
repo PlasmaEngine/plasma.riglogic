@@ -3,6 +3,7 @@
 #include <Core/World/World.h>
 #include <Core/WorldSerializer/WorldReader.h>
 #include <Core/WorldSerializer/WorldWriter.h>
+#include <GameEngine/Animation/Facial/FacialAnimationComponent.h>
 #include <RigLogicPlugin/Components/RigLogicComponent.h>
 #include <RigLogicPlugin/Components/RigLogicPerformanceComponent.h>
 
@@ -75,6 +76,17 @@ void plRigLogicPerformanceComponent::DeserializeComponent(plWorldReader& inout_s
 void plRigLogicPerformanceComponent::OnSimulationStarted()
 {
   SUPER::OnSimulationStarted();
+
+  // a face (on this object or above it) sets the same controls every frame, so one of the two would be invisible
+  for (const plGameObject* pObject = GetOwner(); pObject != nullptr; pObject = pObject->GetParent())
+  {
+    const plFacialAnimationComponent* pFace = nullptr;
+    if (pObject->TryGetComponentOfBaseType(pFace) && pFace->IsActive())
+    {
+      plLog::Warning("The RigLogic Performance component on '{}' and the Facial Animation component on '{}' both drive the face's controls. Remove the Performance component (it is a preview) to see the face.", GetOwner()->GetName(), pObject->GetName());
+      break;
+    }
+  }
 
   m_Random.Initialize(m_uiSeed);
   m_fTime = 0.0;

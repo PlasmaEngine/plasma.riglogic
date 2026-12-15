@@ -38,6 +38,7 @@ PL_BEGIN_COMPONENT_TYPE(plRigLogicComponent, 1, plComponentMode::Dynamic)
   PL_BEGIN_MESSAGEHANDLERS
   {
     PL_MESSAGE_HANDLER(plMsgSetFloatParameter, OnMsgSetFloatParameter),
+    PL_MESSAGE_HANDLER(plMsgSetAnimationCurves, OnMsgSetAnimationCurves),
     PL_MESSAGE_HANDLER(plMsgAnimationPosePreparing, OnAnimationPosePreparing),
     PL_MESSAGE_HANDLER(plMsgAnimationPoseUpdated, OnAnimationPoseUpdated),
   }
@@ -132,8 +133,11 @@ void plRigLogicComponentManager::Initialize()
   }
 
   {
+    // after the animation controllers (PostAsync, priority 0) and the faces (plFacialAnimationComponent, -10) have
+    // set this frame's controls
     auto desc = PL_CREATE_MODULE_UPDATE_FUNCTION_DESC(plRigLogicComponentManager::Apply, this);
     desc.m_Phase = plWorldUpdatePhase::PostAsync;
+    desc.m_fPriority = -20.0f;
     desc.m_bOnlyUpdateWhenSimulating = false;
     RegisterUpdateFunction(desc);
   }
@@ -284,6 +288,27 @@ void plRigLogicComponent::ResetControls()
 void plRigLogicComponent::OnMsgSetFloatParameter(plMsgSetFloatParameter& ref_msg)
 {
   SetControl(ref_msg.m_sParameterName, ref_msg.m_fValue);
+}
+
+void plRigLogicComponent::OnMsgSetAnimationCurves(plMsgSetAnimationCurves& ref_msg)
+{
+  const plUInt32 uiCount = plMath::Min(ref_msg.m_Names.GetCount(), ref_msg.m_Values.GetCount());
+  const plRigLogicRig* pRig = m_pInstance != nullptr ? &m_pInstance->GetRig() : nullptr;
+
+  for (plUInt32 i = 0; i < uiCount; ++i)
+  {
+    const plHashedString& sName = ref_msg.m_Names[i];
+
+    if (pRig != nullptr)
+    {
+      // curves that are not controls of the rig (morph channels, other curves) are not kept
+      const plUInt16 uiIndex = m_ControlSet == plRigLogicControlSet::Gui ? pRig->FindGuiControl(sName) : pRig->FindRawControl(sName);
+      if (uiIndex == 0xFFFF)
+        continue;
+    }
+
+    m_Controls[sName] = ref_msg.m_Values[i];
+  }
 }
 
 plUInt32 plRigLogicComponent::Controls_GetCount() const
